@@ -72,6 +72,7 @@
     .dark .accent-text { color: var(--accent-on-dark); }
     .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent-dark); }
     .dark .accent-soft-bg { background-color: rgba(var(--accent-rgb), 0.16); color: var(--accent-on-dark); }
+    .dark .text-gink-subtle { color: #9AA0A6; }
     .accent-ring { border-color: rgba(var(--accent-rgb), 0.35); }
 
     /* Signature top Google 3-color bar */
@@ -171,8 +172,17 @@
       max-width: 100%;
     }
 
+    @keyframes bot-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .bot-float { animation: bot-float 3.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .bot-float { animation: none !important; }
+    }
+
     @media print {
-      #neural-canvas, .google-topbar, nav, .control-dock, .no-print, #toast { display: none !important; }
+      #neural-canvas, .google-topbar, nav, .control-dock, .no-print, #toast, #ai-bot-fab, #ai-bot-panel { display: none !important; }
       body { background: white !important; color: black !important; }
     }
   </style>
@@ -280,14 +290,14 @@
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
               <!-- Portrait -->
               <div class="relative shrink-0">
-                <div class="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gblue-soft shadow-md ring-2 ring-gblue/40 dark:border-gdark-card dark:ring-gblue-onDark/40">
+                <div class="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gblue-soft shadow-md ring-2 ring-gblue/40 dark:border-gdark-card dark:bg-gdark dark:ring-gblue-onDark/40">
                   <img
                     src="https://kesyren.github.io/img/qing.jpg"
                     alt="Dr. Qing Wang"
                     class="h-full w-full object-cover"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
-                  <div class="hidden h-full w-full items-center justify-center font-display text-2xl font-bold text-gblue-dark">QW</div>
+                  <div class="hidden h-full w-full items-center justify-center font-display text-2xl font-bold text-gblue-dark dark:text-gblue-onDark">QW</div>
                 </div>
                 <a href="https://kesyren.github.io/download/certificate/IEEE_MEMIEEE500_Senior_Member_2026.pdf" target="_blank" rel="noopener noreferrer" title="IEEE Senior Member Certificate (2026)" class="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-ggreen text-white shadow hover:scale-105 transition dark:border-gdark-card">
                   <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -391,7 +401,7 @@
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </span>
               </div>
-              <p id="patent-total" class="mt-2 font-display text-2xl font-bold text-gred-dark dark:text-gred-onDark">14</p>
+              <p class="mt-2 font-display text-2xl font-bold text-gred-dark dark:text-gred-onDark">14</p>
               <p class="text-[11px] text-gink-subtle">3 High-Value</p>
             </a>
 
@@ -402,7 +412,7 @@
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </span>
               </div>
-              <p id="paper-total" class="mt-2 font-display text-2xl font-bold text-ggreen-dark dark:text-ggreen-onDark">23</p>
+              <p class="mt-2 font-display text-2xl font-bold text-ggreen-dark dark:text-ggreen-onDark">23</p>
               <p class="text-[11px] text-gink-subtle">+2 Theses</p>
             </a>
 
@@ -510,7 +520,7 @@
 
         <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 dark:border-gdark-border dark:bg-gdark-card no-print">
           <button id="news-recent-btn" class="rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition">Recent (6)</button>
-          <button id="news-all-btn" class="rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] transition">All (13)</button>
+          <button id="news-all-btn" class="rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition">All (13)</button>
         </div>
       </div>
       <div id="news-list" class="g-card mt-5 divide-y divide-gsurface-border/70 rounded-2xl border border-gsurface-border bg-white dark:divide-gdark-border dark:border-gdark-border dark:bg-gdark-card"></div>
@@ -577,7 +587,7 @@
           </div>
           <p class="mt-1.5 text-xs text-gink-subtle">Cognitive Service Foundation Team · Yorktown Heights, NY, USA · <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">IBM Research Profile ↗</a> · <a href="https://en.wikipedia.org/wiki/Thomas_J._Watson_Research_Center" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Watson Research Center ↗</a></p>
           <div class="mt-4 grid gap-3 sm:grid-cols-3">
-            <div class="rounded-xl bg-gblue-soft/65 p-3.5 dark:bg-gblue/12">
+            <div class="rounded-xl border border-gblue/15 bg-gblue-soft/65 p-3.5 dark:border-gblue/30 dark:bg-gblue/15">
               <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gblue-dark dark:text-gblue-onDark">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 LOGS
@@ -585,7 +595,7 @@
               <p class="mt-1 text-xs font-semibold text-gink dark:text-white">Log-Based Understanding</p>
               <p class="mt-1 text-[11px] leading-relaxed text-gink-muted dark:text-[#BDC1C6]">Modeling unstructured logs for anomaly detection and latent state inference.</p>
             </div>
-            <div class="rounded-xl bg-ggreen-soft/65 p-3.5 dark:bg-ggreen/12">
+            <div class="rounded-xl border border-ggreen/15 bg-ggreen-soft/65 p-3.5 dark:border-ggreen/30 dark:bg-ggreen/15">
               <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-ggreen-dark dark:text-ggreen-onDark">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
                 CAUSALITY
@@ -593,7 +603,7 @@
               <p class="mt-1 text-xs font-semibold text-gink dark:text-white">Causal Microservice Graphs</p>
               <p class="mt-1 text-[11px] leading-relaxed text-gink-muted dark:text-[#BDC1C6]">Inferring causal dependency graphs from observational data for root-cause analysis.</p>
             </div>
-            <div class="rounded-xl bg-gred-soft/65 p-3.5 dark:bg-gred/12">
+            <div class="rounded-xl border border-gred/15 bg-gred-soft/65 p-3.5 dark:border-gred/30 dark:bg-gred/15">
               <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gred-dark dark:text-gred-onDark">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                 DIAGNOSIS
@@ -630,7 +640,7 @@
             <div class="mt-2.5 flex flex-wrap gap-1.5 no-print">
               <a href="https://digitalscholarship.fiu.edu/record/12503?ln=en&v=pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-ggreen-soft px-2.5 py-0.5 text-[11px] font-medium text-ggreen-dark hover:underline dark:bg-ggreen/20 dark:text-ggreen-onDark">Ph.D. Dissertation (PDF)</a>
               <a href="https://kesyren.github.io/download/ppt/Introduction%20to%20Contextual%20Multi-bandit%20Algorithm.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-gblue-soft px-2.5 py-0.5 text-[11px] font-medium text-gblue-dark hover:underline dark:bg-gblue/20 dark:text-gblue-onDark">Bandit Slides (PDF)</a>
-              <a href="http://users.cis.fiu.edu/~rfang/courses/CAP5610/2015sp/project/CAP%205610%20Machine%20Learning%20Student%20project/Medical%20Image%20Classification/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-white px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-dark hover:underline dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6]">AI + Healthcare Project ↗</a>
+              <a href="http://users.cis.fiu.edu/~rfang/courses/CAP5610/2015sp/project/CAP%205610%20Machine%20Learning%20Student%20project/Medical%20Image%20Classification/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-white px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-dark hover:underline dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6] dark:hover:text-gblue-onDark">AI + Healthcare Project ↗</a>
             </div>
           </div>
 
@@ -676,7 +686,7 @@
         <div class="g-search flex w-full items-center gap-2 rounded-full border border-gsurface-border bg-white px-4 py-2 sm:w-80 dark:border-gdark-border dark:bg-gdark-card no-print">
           <svg class="accent-text h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="pub-search" type="search" placeholder="Search papers, venues, years..."
-                 class="w-full bg-transparent text-xs text-gink placeholder-gink-subtle focus:outline-none dark:text-white" />
+                 class="w-full bg-transparent text-xs text-gink placeholder-gink-subtle focus:outline-none dark:text-white dark:placeholder-[#9AA0A6]" />
           <kbd class="hidden rounded bg-gsurface-alt px-1.5 py-0.5 font-mono text-[10px] text-gink-subtle ring-1 ring-gsurface-border sm:inline dark:bg-gdark dark:ring-gdark-border">/</kbd>
         </div>
       </div>
@@ -684,10 +694,10 @@
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap gap-2">
           <button data-filter="selected" class="filter-btn rounded-full bg-ggreen-dark px-4 py-1.5 text-xs font-medium text-white shadow-sm transition"></button>
-          <button data-filter="all" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] transition"></button>
-          <button data-filter="journal" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] transition"></button>
-          <button data-filter="conference" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] transition"></button>
-          <button data-filter="thesis" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] transition"></button>
+          <button data-filter="all" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
+          <button data-filter="journal" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
+          <button data-filter="conference" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
+          <button data-filter="thesis" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
         </div>
 
         <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 dark:border-gdark-border dark:bg-gdark-card" role="group" aria-label="Publication density">
@@ -709,7 +719,7 @@
           <div>
             <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-dark dark:text-gred-onDark">04 · Intellectual Property</p>
             <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Selected Patents</h2>
-            <p class="text-xs text-gink-subtle"><span id="patent-section-total">14 patents</span> · <span class="font-medium text-gred-dark dark:text-gred-onDark">3 High Value Patents</span></p>
+            <p class="text-xs text-gink-subtle">14 patents · <span class="font-medium text-gred-dark dark:text-gred-onDark">3 High Value Patents</span></p>
           </div>
         </div>
 
@@ -750,7 +760,7 @@
               <p class="font-mono text-[10px] font-semibold text-ggreen-dark dark:text-ggreen-onDark">MAY 2024 · SINGAPORE</p>
               <div class="flex flex-wrap gap-1.5 no-print">
                 <a href="https://kesyren.github.io/download/paper/www24/2024_WWW_badge.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-ggreen-soft px-2.5 py-0.5 text-[11px] font-medium text-ggreen-dark hover:underline dark:bg-ggreen/20 dark:text-ggreen-onDark">Talk Badge ↗</a>
-                <a href="https://kesyren.github.io/download/paper/GRACE%EF%BC%9AGenerating%20Cause%20and%20Effect%20of%20Disaster%20Sub-Events%20from%20Social%20Media%20Text.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-gsurface-alt px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-dark hover:underline dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6]">Paper (PDF)</a>
+                <a href="https://kesyren.github.io/download/paper/GRACE%EF%BC%9AGenerating%20Cause%20and%20Effect%20of%20Disaster%20Sub-Events%20from%20Social%20Media%20Text.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-gsurface-alt px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-dark hover:underline dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6] dark:hover:text-gblue-onDark">Paper (PDF)</a>
               </div>
             </div>
             <p class="mt-1 text-sm font-semibold text-gink dark:text-white">GRACE: Generating Cause and Effect of Disaster Sub-Events from Social Media Text</p>
@@ -1011,8 +1021,69 @@
     </footer>
   </main>
 
+  <!-- Floating AI Robot Assistant Button -->
+  <button id="ai-bot-fab" type="button" aria-label="Open Dr. Qing Wang's AI Research Bot"
+          class="bot-float fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-gblue/45 bg-[#0D1321]/95 py-1.5 pl-1.5 pr-4 text-xs font-semibold text-white shadow-[0_10px_30px_-6px_rgba(66,133,244,0.55)] backdrop-blur-md hover:scale-105 hover:border-gred transition no-print">
+    <span class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gblue via-gred to-ggreen p-0.5">
+      <img id="ai-bot-fab-avatar" src="data:image/jpeg;base64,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" alt="QING-AI Robot Owl"
+           class="h-full w-full rounded-full bg-[#0D1321] object-cover" />
+      <span class="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ggreen opacity-75"></span>
+        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-ggreen ring-2 ring-[#0D1321]"></span>
+      </span>
+    </span>
+    <span class="font-display tracking-tight">Ask AI Bot</span>
+  </button>
+
+  <!-- Interactive AI Robot Panel -->
+  <aside id="ai-bot-panel" aria-label="QING-AI Interactive Research Bot"
+         class="fixed bottom-20 right-4 z-50 hidden w-[calc(100vw-2rem)] max-w-[385px] overflow-hidden rounded-3xl border border-gblue/35 bg-white/95 shadow-[0_20px_60px_-15px_rgba(66,133,244,0.35)] backdrop-blur-xl dark:border-gblue/45 dark:bg-[#171A21]/95 no-print">
+    <!-- Bot Header -->
+    <div class="flex items-center justify-between gap-2 border-b border-gsurface-border bg-gradient-to-r from-[#0D1321] via-[#1A1320] to-[#0D1C1A] px-4 py-3 text-white dark:border-gdark-border">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gblue via-gred to-ggreen p-0.5">
+          <img id="ai-bot-panel-avatar" alt="QING-AI Robot Owl"
+               class="h-full w-full rounded-full bg-[#0D1321] object-cover" />
+        </span>
+        <div>
+          <p class="font-display text-xs font-bold tracking-tight">QING-AI · Research Bot</p>
+          <p class="flex items-center gap-1 font-mono text-[9.5px] text-ggreen-onDark">
+            <span class="h-1.5 w-1.5 rounded-full bg-ggreen"></span>
+            LOCAL NEURAL INDEX · INSTANT
+          </p>
+        </div>
+      </div>
+      <button id="ai-bot-close" type="button" aria-label="Close AI Bot" class="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/20 hover:text-white transition">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="flex flex-wrap gap-1.5 border-b border-gsurface-border/70 bg-gsurface-alt px-3.5 py-2.5 dark:border-gdark-border dark:bg-[#13161C]">
+      <button type="button" data-bot-q="Summarize Dr. Qing Wang's bio" class="rounded-full border border-gblue/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gblue-dark hover:bg-gblue-soft dark:border-gblue/30 dark:bg-gdark-card dark:text-gblue-onDark dark:hover:bg-gblue/20 transition">Bio Summary</button>
+      <button type="button" data-bot-q="Top papers" class="rounded-full border border-ggreen/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-ggreen-dark hover:bg-ggreen-soft dark:border-ggreen/30 dark:bg-gdark-card dark:text-ggreen-onDark dark:hover:bg-ggreen/20 transition">Top Papers</button>
+      <button type="button" data-bot-q="Patents and High Value Patents" class="rounded-full border border-gred/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gred-dark hover:bg-gred-soft dark:border-gred/30 dark:bg-gdark-card dark:text-gred-onDark dark:hover:bg-gred/20 transition">14 Patents</button>
+      <button type="button" data-bot-q="Talks and service" class="rounded-full border border-gblue/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gblue-dark hover:bg-gblue-soft dark:border-gblue/30 dark:bg-gdark-card dark:text-gblue-onDark dark:hover:bg-gblue/20 transition">Talks &amp; PC</button>
+      <button type="button" data-bot-q="Students and honors" class="rounded-full border border-ggreen/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-ggreen-dark hover:bg-ggreen-soft dark:border-ggreen/30 dark:bg-gdark-card dark:text-ggreen-onDark dark:hover:bg-ggreen/20 transition">Honors</button>
+      <button type="button" data-bot-q="Contact and links" class="rounded-full border border-gred/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gred-dark hover:bg-gred-soft dark:border-gred/30 dark:bg-gdark-card dark:text-gred-onDark dark:hover:bg-gred/20 transition">Contact</button>
+    </div>
+
+    <!-- Chat Log -->
+    <div id="ai-bot-messages" class="max-h-72 space-y-2.5 overflow-y-auto px-4 py-3 text-xs leading-relaxed"></div>
+
+    <!-- Input Form -->
+    <form id="ai-bot-form" class="flex items-center gap-2 border-t border-gsurface-border bg-gsurface-alt px-3 py-2.5 dark:border-gdark-border dark:bg-[#13161C]">
+      <input id="ai-bot-input" type="text" autocomplete="off" placeholder="Ask about bandits, causal AI, patents, LLNL..."
+             class="w-full rounded-full border border-gsurface-border bg-white px-3.5 py-1.5 text-xs text-gink placeholder-gink-subtle focus:border-gblue focus:outline-none dark:border-gdark-border dark:bg-gdark-card dark:text-white dark:placeholder-[#9AA0A6]" />
+      <button type="submit" aria-label="Send message"
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-gblue to-gred text-white shadow-sm hover:opacity-95 transition">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </aside>
+
   <!-- Toast -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-full bg-gink px-5 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200 dark:bg-gblue-onDark dark:text-gdark no-print"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-20 right-6 z-50 translate-y-4 rounded-full bg-gink px-5 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200 dark:bg-gblue-onDark dark:text-gdark no-print"></div>
 
   <script>
     const SITE = 'https://kesyren.github.io/';
@@ -1406,7 +1477,7 @@
         const active = b.dataset.accentBtn === acc;
         b.className = active
           ? 'accent-opt inline-flex items-center gap-1 rounded-full bg-gsurface-hover px-2.5 py-1 text-[11px] font-semibold text-gink ring-1 ring-gsurface-border dark:bg-gdark-card dark:text-white dark:ring-gdark-border transition'
-          : 'accent-opt inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] transition';
+          : 'accent-opt inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition';
       });
     }
     accentBtns.forEach(btn => btn.addEventListener('click', () => applyAccent(btn.dataset.accentBtn)));
@@ -1461,8 +1532,8 @@
           <p class="text-[13px] leading-relaxed text-gink dark:text-[#E8EAED]">${n.html}${chips}</p>
         </div>`;
       }).join('');
-      newsRecentBtn.className = !showAllNews ? 'rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] transition';
-      newsAllBtn.className = showAllNews ? 'rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] transition';
+      newsRecentBtn.className = !showAllNews ? 'rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition';
+      newsAllBtn.className = showAllNews ? 'rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition';
     }
     newsRecentBtn.addEventListener('click', () => { showAllNews = false; renderNews(); });
     newsAllBtn.addEventListener('click', () => { showAllNews = true; renderNews(); });
@@ -1492,7 +1563,7 @@
       });
       pubCountEl.textContent = filtered.length;
       if (!filtered.length) {
-        pubListEl.innerHTML = `<div class="rounded-2xl border border-gsurface-border bg-gsurface-alt p-8 text-center text-xs text-gink-muted dark:border-gdark-border dark:bg-gdark-card">No publications matched "${q}".</div>`;
+        pubListEl.innerHTML = `<div class="rounded-2xl border border-gsurface-border bg-gsurface-alt p-8 text-center text-xs text-gink-muted dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6]">No publications matched "${q}".</div>`;
         return;
       }
 
@@ -1559,7 +1630,7 @@
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
         document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] transition';
+          b.className = 'filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition';
         });
         btn.className = 'filter-btn rounded-full bg-ggreen-dark px-4 py-1.5 text-xs font-medium text-white shadow-sm transition';
         renderPubs();
@@ -1596,7 +1667,7 @@
           ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1 font-mono text-[10px] font-medium text-gblue-dark hover:underline dark:text-gblue-onDark no-print">${p.id} · Google Patents ↗</a>`
           : `<span class="mt-2.5 inline-block font-mono text-[10px] text-gink-subtle">Patent Filed</span>`;
         return `
-        <div class="g-card flex flex-col justify-between rounded-2xl border p-4 ${p.hvp ? 'border-gred/45 bg-gred-soft/55 dark:border-gred-onDark/40 dark:bg-gred/12' : 'border-gsurface-border bg-white dark:border-gdark-border dark:bg-gdark-card'}">
+        <div class="g-card flex flex-col justify-between rounded-2xl border p-4 ${p.hvp ? 'border-gred/45 bg-gred-soft/55 dark:border-gred-onDark/40 dark:bg-gred/15' : 'border-gsurface-border bg-white dark:border-gdark-border dark:bg-gdark-card'}">
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[11px] text-gink-subtle">#${String(i + 1).padStart(2, '0')} · ${p.year}</span>
@@ -1614,61 +1685,6 @@
       renderPatents();
     });
     renderPatents();
-
-    // ---- Merge newly discovered Google Scholar records without replacing curated entries ----
-    (async function loadScholarRecords() {
-      const response = await fetch('./data/scholar.json', { cache: 'no-store' });
-      if (!response.ok) throw new Error('Google Scholar publication data is unavailable');
-      const data = await response.json();
-      const normalize = value => String(value || '').toLocaleLowerCase().replace(/[^a-z0-9]+/g, '');
-      const paperTitles = new Set(PUBLICATIONS.map(p => normalize(p.title)));
-      (Array.isArray(data.publications) ? data.publications : []).forEach(p => {
-        if (!p || !p.title || paperTitles.has(normalize(p.title))) return;
-        PUBLICATIONS.push({
-          type: ['journal', 'conference', 'thesis'].includes(p.type) ? p.type : 'journal',
-          selected: false,
-          year: Number.isInteger(p.year) ? p.year : 0,
-          badge: p.badge || 'Google Scholar',
-          style: ['green', 'blue', 'slate'].includes(p.style) ? p.style : 'green',
-          title: p.title,
-          authors: p.authors || 'Google Scholar profile',
-          venue: p.venue || 'Google Scholar record',
-          titleUrl: p.titleUrl || data.profile_url,
-          links: Array.isArray(p.links) ? p.links : [{ label: 'Google Scholar', url: data.profile_url, kind: 'ext' }]
-        });
-        paperTitles.add(normalize(p.title));
-      });
-
-      const patentTitles = new Set(PATENTS.map(p => normalize(p.title)));
-      (Array.isArray(data.patents) ? data.patents : []).forEach(p => {
-        if (!p || !p.title || patentTitles.has(normalize(p.title))) return;
-        PATENTS.push({
-          year: Number.isInteger(p.year) ? p.year : 0,
-          id: p.id || '',
-          url: p.url || '',
-          title: p.title,
-          hvp: false
-        });
-        patentTitles.add(normalize(p.title));
-      });
-
-      const paperCount = PUBLICATIONS.filter(p => p.type !== 'thesis').length;
-      const patentCount = PATENTS.length;
-      const paperTotal = document.getElementById('paper-total');
-      const patentTotal = document.getElementById('patent-total');
-      const patentSectionTotal = document.getElementById('patent-section-total');
-      if (paperTotal) paperTotal.textContent = String(paperCount);
-      if (patentTotal) patentTotal.textContent = String(patentCount);
-      if (patentSectionTotal) patentSectionTotal.textContent = patentCount + ' patents';
-
-      document.querySelector('[data-filter="selected"]').textContent = `Selected (${PUBLICATIONS.filter(p => p.selected).length})`;
-      document.querySelector('[data-filter="all"]').textContent = `All (${paperCount})`;
-      document.querySelector('[data-filter="journal"]').textContent = `Journals (${PUBLICATIONS.filter(p => p.type === 'journal').length})`;
-      document.querySelector('[data-filter="conference"]').textContent = `Conferences (${PUBLICATIONS.filter(p => p.type === 'conference').length})`;
-      document.querySelector('[data-filter="thesis"]').textContent = `Theses (${PUBLICATIONS.filter(p => p.type === 'thesis').length})`;
-      renderPubs();
-      renderPatents();
-    })().catch(error => console.warn('Unable to load new Google Scholar records:', error));
 
     // ---- Copy Email ----
     document.getElementById('copy-email-btn').addEventListener('click', () => {
@@ -1795,6 +1811,191 @@
         requestAnimationFrame(tick);
       }
       tick();
+    })();
+
+    // ---- Interactive Client-Side QING-AI Research Bot ----
+    (function () {
+      const fab = document.getElementById('ai-bot-fab');
+      const panel = document.getElementById('ai-bot-panel');
+      const closeBtn = document.getElementById('ai-bot-close');
+      const msgBox = document.getElementById('ai-bot-messages');
+      const form = document.getElementById('ai-bot-form');
+      const input = document.getElementById('ai-bot-input');
+      if (!fab || !panel || !msgBox || !form || !input) return;
+      const fabAvatar = document.getElementById('ai-bot-fab-avatar');
+      const panelAvatar = document.getElementById('ai-bot-panel-avatar');
+      if (fabAvatar && panelAvatar) panelAvatar.src = fabAvatar.src;
+
+      let booted = false;
+
+      function appendMsg(role, text, links) {
+        const wrap = document.createElement('div');
+        wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-gblue to-gred px-3.5 py-2 text-white shadow-sm'
+          : 'max-w-[92%] rounded-2xl rounded-bl-sm border border-gsurface-border bg-gsurface-alt px-3.5 py-2.5 text-gink dark:border-gdark-border dark:bg-gdark-card dark:text-[#E8EAED]';
+
+        const p = document.createElement('p');
+        p.className = 'whitespace-pre-line';
+        p.textContent = text;
+        bubble.appendChild(p);
+
+        if (links && links.length) {
+          const row = document.createElement('div');
+          row.className = 'mt-2 flex flex-wrap gap-1.5';
+          links.forEach(({ label, url }) => {
+            const a = document.createElement('a');
+            a.href = url;
+            if (url.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+            a.className = 'inline-flex items-center gap-1 rounded-full border border-gblue/25 bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-gblue-dark hover:underline dark:border-gblue/35 dark:bg-[#0D1321] dark:text-gblue-onDark';
+            a.textContent = label;
+            row.appendChild(a);
+          });
+          bubble.appendChild(row);
+        }
+
+        wrap.appendChild(bubble);
+        msgBox.appendChild(wrap);
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+
+      function answerQuery(raw) {
+        const q = raw.trim().toLowerCase();
+        if (!q) return;
+
+        if (/(patent|ip\b|hvp|high value|circuit|invention|us\d)/.test(q)) {
+          const hvps = PATENTS.filter(p => p.hvp);
+          const list = hvps.map(p => `• [${p.year}] ${p.title} (${p.id})`).join('\n');
+          return {
+            text: `Dr. Qing Wang holds 14 patents, including 3 High-Value Patents and a 2026 graph-based circuit generation patent with MIT–IBM Watson AI Lab:\n${list}`,
+            links: [
+              ...hvps.map(p => ({ label: `${p.id} ↗`, url: p.url })),
+              { label: 'View All 14 Patents ↓', url: '#patents' },
+            ],
+          };
+        }
+
+        if (/(talk|keynote|llnl|casis|service|committee|icdm|reviewer|chair|idt|pc\b)/.test(q)) {
+          return {
+            text: "Selected Talks & Service:\n• Jun 2026: LLNL 30th CASIS Workshop — Graph Grammar Learning for Automatic Circuit Generation\n• May 2024: ACM WWW '24 (Singapore) — GRACE Demo\n• Service: IBM IDT Patent Review Committee (AI–RL Track, 2023–25), PC Member for ICDM '26, AAAI, CIKM, JAIR, ICSOC; Reviewer for SIGKDD, EMNLP, IJCAI.",
+            links: [
+              { label: 'LLNL CASIS Agenda (PDF) ↗', url: SITE + 'download/talk/CASIS%202026%20Agenda.pdf' },
+              { label: 'Talks & Service ↓', url: '#talks' },
+            ],
+          };
+        }
+
+        if (/(student|mentor|honor|award|ieee|senior|women|best paper|fellowship)/.test(q)) {
+          return {
+            text: "Mentoring & Honors:\n• Mentored Master's students at XMU, CUHK & NTU (Huiying Wang — Neurocomputing '26; Xinxi Jiang — WWW '24; Shen Yang — ECIR '23; Bin Li; Yichen He).\n• Honors: IEEE Senior Member (2026), IBM Research Accomplishment Award (Watson AIOps), IBM Outstanding Technical Achievement Award, FIU Overall Outstanding Graduate Student, IEEE SCC Best Student Paper.",
+            links: [
+              { label: 'IEEE Senior Member Cert ↗', url: SITE + 'download/certificate/IEEE_MEMIEEE500_Senior_Member_2026.pdf' },
+              { label: 'Mentoring & Honors ↓', url: '#students' },
+            ],
+          };
+        }
+
+        if (/(contact|email|scholar|cv|resume|orcid|linkedin|hku|link)/.test(q)) {
+          return {
+            text: "Contact Dr. Qing Wang at qwang1@hku.hk or visit her HKU staff page, Google Scholar, ORCID, LinkedIn, and latest 2026 CV below.",
+            links: [
+              { label: 'HKU Profile ↗', url: 'https://saasweb.hku.hk/staff/qwang' },
+              { label: 'Google Scholar ↗', url: 'https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en' },
+              { label: 'CV (PDF) ↗', url: SITE + 'download/Wang,%20Qing_CV_cn2026.pdf' },
+              { label: 'ORCID ↗', url: 'https://orcid.org/0000-0001-5421-5515' },
+            ],
+          };
+        }
+
+        if (/(news|recent|milestone|latest|2026|2025)/.test(q)) {
+          return {
+            text: "Latest 2025–2026 Milestones:\n• 2026.07: Paper accepted by Neurocomputing 2026 (Dynamic Interest Drift Detection)\n• 2026.06: Invited talk at LLNL 30th CASIS Workshop & elevated to IEEE Senior Member\n• 2026.03: Circuit generation patent filed with MIT–IBM Watson AI Lab\n• 2025.07: Joined HKU School of Computing & Data Science as Honorary Research Associate",
+            links: [
+              { label: 'Neurocomputing 2026 (PDF) ↗', url: SITE + 'download/paper/Neurocomputing2026.pdf' },
+              { label: 'All News ↓', url: '#news' },
+            ],
+          };
+        }
+
+        if (/(bio|who|about|summary|summarize|background|experience|ibm|watson|fiu|xidian|phd|education)/.test(q)) {
+          return {
+            text: "Dr. Qing Wang (王卿) is an Honorary Research Associate at The University of Hong Kong (HKU), IEEE Senior Member (2026), and former Senior Data Scientist (IBM Silicon Valley Lab) & Postdoctoral Researcher (IBM T.J. Watson Research Center). Her research spans reinforcement learning / bandits, causal inference, LLMs, generative AI, and AIOps. Ph.D. in CS (FIU, 2018); M.E. (Xidian Univ., 2013).",
+            links: [
+              { label: 'Experience ↓', url: '#experience' },
+              { label: 'Ph.D. Dissertation (PDF) ↗', url: 'https://digitalscholarship.fiu.edu/record/12503?ln=en&v=pdf' },
+            ],
+          };
+        }
+
+        // Search directly across PUBLICATIONS
+        const stop = new Set(['top', 'paper', 'papers', 'pub', 'publications', 'and', 'the', 'about', 'show', 'list', 'find', 'me', 'her', 'dr', 'qing', 'wang']);
+        const tokens = q.split(/[^a-z0-9]+/).filter(t => t.length > 1 && !stop.has(t));
+        const pubMatches = tokens.length
+          ? PUBLICATIONS.filter(p => tokens.every(tok => `${p.title} ${p.authors} ${p.venue} ${p.badge} ${p.year} ${p.note || ''}`.toLowerCase().includes(tok)))
+          : PUBLICATIONS.filter(p => p.selected);
+        const looseMatches = (!pubMatches.length && tokens.length)
+          ? PUBLICATIONS.filter(p => tokens.some(tok => `${p.title} ${p.authors} ${p.venue} ${p.badge} ${p.year} ${p.note || ''}`.toLowerCase().includes(tok)))
+          : pubMatches;
+
+        if (looseMatches.length) {
+          const top = looseMatches.slice(0, 4);
+          const lines = top.map(p => `• [${p.badge} '${String(p.year).slice(2)}] ${p.title}`).join('\n');
+          const links = top
+            .map(p => ({ label: `${p.badge} '${String(p.year).slice(2)}`, url: p.titleUrl || (p.links && p.links[0]?.url) }))
+            .filter(l => l.url);
+          links.push({ label: 'Browse All Papers ↓', url: '#publications' });
+          return {
+            text: `Found ${looseMatches.length} matching publication${looseMatches.length > 1 ? 's' : ''}:\n${lines}`,
+            links,
+          };
+        }
+
+        return {
+          text: "I can help with Dr. Qing Wang's bio, 2026 milestones (Neurocomputing, LLNL CASIS, IEEE Senior Member), 23 papers & 2 theses (bandits, causal AI, LLMs, AIOps), 14 patents, mentoring, or contact info. Try \"bandit\", \"causal\", \"GRACE\", \"patent\", or \"LLNL\"!",
+          links: [
+            { label: 'Publications ↓', url: '#publications' },
+            { label: 'Patents ↓', url: '#patents' },
+          ],
+        };
+      }
+
+      function handleAsk(q) {
+        if (!q.trim()) return;
+        appendMsg('user', q);
+        const res = answerQuery(q);
+        setTimeout(() => appendMsg('bot', res.text, res.links), 160);
+      }
+
+      function openBot() {
+        panel.classList.remove('hidden');
+        if (!booted) {
+          booted = true;
+          appendMsg(
+            'bot',
+            "Hello! I'm QING-AI, Dr. Qing Wang's local research assistant. Ask me about her HKU & IBM Research work in Bandits/RL, Causal AI, LLMs & GenAI, 23 papers, 14 patents, or tap a quick prompt above.",
+            [{ label: 'Recent News ↓', url: '#news' }]
+          );
+        }
+        setTimeout(() => input.focus(), 60);
+      }
+
+      function toggleBot() {
+        if (panel.classList.contains('hidden')) openBot();
+        else panel.classList.add('hidden');
+      }
+
+      fab.addEventListener('click', toggleBot);
+      closeBtn?.addEventListener('click', () => panel.classList.add('hidden'));
+      document.querySelectorAll('[data-bot-q]').forEach(btn => {
+        btn.addEventListener('click', () => handleAsk(btn.dataset.botQ));
+      });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        handleAsk(val);
+      });
     })();
   </script>
 
