@@ -4,7 +4,7 @@ on:
   # GitHub scheduled workflows run from the repository's default branch.
   # The scheduled workflow is registered from the default branch, but writes to dev.
   schedule:
-    - cron: "17 8 * * *"
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: main
           persist-credentials: true
 
       - name: Set up Python
