@@ -19,7 +19,7 @@
       const parts = formatter.formatToParts(date);
       const monthText = parts.find(part => part.type === 'month')?.value || '';
       const dayText = parts.find(part => part.type === 'day')?.value || '';
-      const month = Number.parseInt(monthText, 10);
+      const month = Number.parseInt(monthText.replace(/[^0-9]/g, ''), 10);
       const day = Number.parseInt(dayText, 10);
       if (!Number.isFinite(month) || !Number.isFinite(day)) return null;
       return { month, day, leapMonth: /bis|leap/i.test(monthText) };
