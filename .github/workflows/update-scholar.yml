@@ -1,8 +1,8 @@
-name: Update Google Scholar metrics
+name: Sync Google Scholar profile
 
 on:
-  # GitHub scheduled workflows run from the repository's default branch.
-  # The scheduled workflow is registered from the default branch, but writes to dev.
+  # Scheduled workflows run from the repository default branch.
+  # After this workflow is merged to main, it checks out and updates dev.
   schedule:
     - cron: "17 1 * * *"
   workflow_dispatch:
@@ -11,17 +11,17 @@ permissions:
   contents: write
 
 concurrency:
-  group: scholar-metrics
+  group: scholar-profile-sync
   cancel-in-progress: false
 
 jobs:
   update-scholar:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out dev
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: dev
           persist-credentials: true
 
       - name: Set up Python
@@ -33,19 +33,19 @@ jobs:
       - name: Install scraper
         run: python -m pip install --upgrade pip scholarly
 
-      - name: Fetch Google Scholar metrics
+      - name: Fetch Google Scholar metrics, papers, and patents
         env:
           GOOGLE_SCHOLAR_USER_ID: VHZ3VFsAAAAJ
         run: python scripts/update_scholar.py
 
-      - name: Commit changed metrics
+      - name: Commit changed Scholar data to dev
         run: |
           if git diff --quiet -- data/scholar.json; then
-            echo "No Scholar metric changes."
+            echo "No Google Scholar changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/scholar.json
-          git commit -m "chore: update Google Scholar metrics"
-          git push
+          git commit -m "chore: sync Google Scholar publications and patents"
+          git push origin HEAD:dev
