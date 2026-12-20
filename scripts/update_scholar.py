@@ -41,7 +41,7 @@ def is_patent(pub: dict, bib: dict, url: str) -> bool:
 
 def fetch_scholar_data() -> tuple[dict[str, int], list[dict], list[dict]]:
     author = scholarly.search_author_id(PROFILE_ID)
-    author = scholarly.fill(author, sections=["publications"])
+    author = scholarly.fill(author, sections=["indices", "publications"])
 
     metrics = {
         "h_index": author.get("hindex"),
