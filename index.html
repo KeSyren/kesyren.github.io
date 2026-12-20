@@ -186,6 +186,7 @@
       body { background: white !important; color: black !important; }
     }
   </style>
+  <link rel="stylesheet" href="./css/festival-avatar.css" />
 </head>
 <body class="relative min-h-screen bg-white text-gink antialiased transition-colors duration-200 selection:bg-gblue-soft selection:text-gblue-dark dark:bg-gdark dark:text-[#E8EAED] dark:selection:bg-gblue/30 dark:selection:text-white">
 
@@ -290,7 +291,7 @@
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
               <!-- Portrait -->
               <div class="relative shrink-0">
-                <div class="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gblue-soft shadow-md ring-2 ring-gblue/40 dark:border-gdark-card dark:bg-gdark dark:ring-gblue-onDark/40">
+                <div class="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gblue-soft shadow-md ring-2 ring-gblue/40 dark:border-gdark-card dark:bg-gdark dark:ring-gblue-onDark/40 festival-avatar-frame">
                   <img
                     src="https://kesyren.github.io/img/qing.jpg"
                     alt="Dr. Qing Wang"
@@ -2032,5 +2033,6 @@
       }
     })();
   </script>
+  <script src="./scripts/festival-avatar.js" defer></script>
 </body>
 </html>
