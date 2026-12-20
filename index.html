@@ -356,39 +356,26 @@
 
         <!-- Right Metrics Column -->
         <div class="grid gap-4 lg:col-span-4">
-          <section aria-labelledby="research-impact-title" class="space-y-3">
-            <div class="flex items-end justify-between gap-3">
-              <h2 id="research-impact-title" class="font-display text-sm font-semibold text-gink dark:text-white">Research Impact</h2>
+          <section aria-labelledby="research-impact-title" class="g-card rounded-2xl border border-gsurface-border bg-white p-4 dark:border-gdark-border dark:bg-gdark-card sm:p-5">
+            <h2 id="research-impact-title" class="font-display text-sm font-semibold text-gink dark:text-white">Research Impact</h2>
+            <div class="mt-5 grid grid-cols-3 divide-x divide-gsurface-border dark:divide-gdark-border">
+              <div class="min-w-0 px-3 first:pl-0 sm:px-5">
+                <p id="scholar-h-index" class="font-display text-3xl font-bold text-gblue-dark dark:text-gblue-onDark">16</p>
+                <p class="mt-1 text-xs text-gink-muted dark:text-[#9AA0A6]">H-index</p>
+              </div>
+              <div class="min-w-0 px-3 sm:px-5">
+                <p id="scholar-i10-index" class="font-display text-3xl font-bold text-gred-dark dark:text-gred-onDark">—</p>
+                <p class="mt-1 text-xs text-gink-muted dark:text-[#9AA0A6]">i10-index</p>
+              </div>
+              <div class="min-w-0 px-3 sm:px-5">
+                <p id="scholar-citations" class="font-display text-3xl font-bold text-ggreen-dark dark:text-ggreen-onDark">—</p>
+                <p class="mt-1 text-xs text-gink-muted dark:text-[#9AA0A6]">Citations</p>
+              </div>
             </div>
-            <div class="grid grid-cols-3 gap-3">
-            <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="g-card block rounded-2xl border border-gsurface-border bg-gsurface-alt p-4 dark:border-gdark-border dark:bg-gdark-card">
-              <div class="flex items-center justify-between">
-                <p class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">h-index</p>
-                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gblue text-white shadow-sm">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-                </span>
-              </div>
-              <p id="scholar-h-index" class="mt-2 font-display text-3xl font-bold text-gblue-dark dark:text-gblue-onDark">16</p>
-              
-    
-
-            <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="g-card block rounded-2xl border border-gsurface-border bg-gsurface-alt p-4 dark:border-gdark-border dark:bg-gdark-card">
-              <p class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">i10-index</p>
-              <p id="scholar-i10-index" class="mt-2 font-display text-3xl font-bold text-gred-dark dark:text-gred-onDark">—</p>
-    
-
-            <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="g-card block rounded-2xl border border-gsurface-border bg-gsurface-alt p-4 dark:border-gdark-border dark:bg-gdark-card">
-              <div class="flex items-center justify-between">
-                <p class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">Citations</p>
-                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ggreen text-white shadow-sm">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10M7 12h10M7 17h6"/><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
-                </span>
-              </div>
-              <p id="scholar-citations" class="mt-2 font-display text-3xl font-bold text-ggreen-dark dark:text-ggreen-onDark">—</p>
-              
-    
-          </div>
-          <p class="text-[11px] text-gink-subtle">Source: <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:underline">Google Scholar ↗</a> <span id="scholar-updated" class="ml-1"></span></p>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-gsurface-border pt-3 dark:border-gdark-border">
+              <p class="text-xs text-gink-subtle">Source: <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:underline">Google Scholar ↗</a></p>
+              <p class="text-xs font-medium text-ggreen-dark dark:text-ggreen-onDark">Auto-updated <span id="scholar-updated" class="ml-1 font-normal"></span></p>
+            </div>
           </section>
 
           <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3">
