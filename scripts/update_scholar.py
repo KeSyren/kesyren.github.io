@@ -2,6 +2,7 @@
 """Sync Google Scholar metrics, publications, and explicitly identified patents."""
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -64,10 +65,12 @@ def fetch_scholar_data() -> tuple[dict[str, int], list[dict], list[dict]]:
         if not title:
             continue
 
-        url = str(item.get("pub_url") or item.get("eprint_url") or "").strip()
+        raw_url = str(item.get("pub_url") or item.get("eprint_url") or "").strip()
+        url = raw_url if urlparse(raw_url).scheme == "https" else ""
         year = as_year(bib.get("pub_year") or bib.get("year"))
-        authors = str(bib.get("author") or "Google Scholar profile")
-        venue = str(bib.get("venue") or bib.get("journal") or bib.get("publisher") or "").strip()
+        authors = html.escape(str(bib.get("author") or "Google Scholar profile"))
+        venue = html.escape(str(bib.get("venue") or bib.get("journal") or bib.get("publisher") or "").strip())
+        safe_title = html.escape(title)
         key = normalize_title(title)
 
         if is_patent(item, bib, url):
@@ -79,7 +82,7 @@ def fetch_scholar_data() -> tuple[dict[str, int], list[dict], list[dict]]:
                 "year": year or 0,
                 "id": patent_id or "",
                 "url": url,
-                "title": title,
+                "title": safe_title,
                 "hvp": False,
                 "source": "Google Scholar",
             })
@@ -103,7 +106,7 @@ def fetch_scholar_data() -> tuple[dict[str, int], list[dict], list[dict]]:
             "year": year or 0,
             "badge": venue or "Google Scholar",
             "style": "green" if pub_type == "journal" else "blue" if pub_type == "conference" else "slate",
-            "title": title,
+            "title": safe_title,
             "authors": authors,
             "venue": f"{venue}, {year}." if venue and year else venue or (str(year) if year else "Google Scholar record"),
             "titleUrl": url or scholar_item_url,
@@ -132,6 +135,11 @@ def main() -> int:
         return 1
 
     current = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+    comparison = {**metrics, "publications": papers, "patents": patents}
+    if all(current.get(key) == value for key, value in comparison.items()) and current.get("last_updated"):
+        print("Google Scholar data is unchanged; no commit is needed.")
+        return 0
+
     payload = {
         **metrics,
         "profile_id": PROFILE_ID,
@@ -140,9 +148,6 @@ def main() -> int:
         "publications": papers,
         "patents": patents,
     }
-    if current == payload:
-        print("Google Scholar data is unchanged.")
-        return 0
 
     OUTPUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Updated Scholar data: {len(papers)} papers, {len(patents)} patents.")
