@@ -391,7 +391,7 @@
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </span>
               </div>
-              <p class="mt-2 font-display text-2xl font-bold text-gred-dark dark:text-gred-onDark">14</p>
+              <p id="patent-total" class="mt-2 font-display text-2xl font-bold text-gred-dark dark:text-gred-onDark">14</p>
               <p class="text-[11px] text-gink-subtle">3 High-Value</p>
             </a>
 
@@ -402,7 +402,7 @@
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </span>
               </div>
-              <p class="mt-2 font-display text-2xl font-bold text-ggreen-dark dark:text-ggreen-onDark">23</p>
+              <p id="paper-total" class="mt-2 font-display text-2xl font-bold text-ggreen-dark dark:text-ggreen-onDark">23</p>
               <p class="text-[11px] text-gink-subtle">+2 Theses</p>
             </a>
 
@@ -709,7 +709,7 @@
           <div>
             <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-dark dark:text-gred-onDark">04 · Intellectual Property</p>
             <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Selected Patents</h2>
-            <p class="text-xs text-gink-subtle">14 patents · <span class="font-medium text-gred-dark dark:text-gred-onDark">3 High Value Patents</span></p>
+            <p class="text-xs text-gink-subtle"><span id="patent-section-total">14 patents</span> · <span class="font-medium text-gred-dark dark:text-gred-onDark">3 High Value Patents</span></p>
           </div>
         </div>
 
@@ -1614,6 +1614,61 @@
       renderPatents();
     });
     renderPatents();
+
+    // ---- Merge newly discovered Google Scholar records without replacing curated entries ----
+    (async function loadScholarRecords() {
+      const response = await fetch('./data/scholar.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Google Scholar publication data is unavailable');
+      const data = await response.json();
+      const normalize = value => String(value || '').toLocaleLowerCase().replace(/[^a-z0-9]+/g, '');
+      const paperTitles = new Set(PUBLICATIONS.map(p => normalize(p.title)));
+      (Array.isArray(data.publications) ? data.publications : []).forEach(p => {
+        if (!p || !p.title || paperTitles.has(normalize(p.title))) return;
+        PUBLICATIONS.push({
+          type: ['journal', 'conference', 'thesis'].includes(p.type) ? p.type : 'journal',
+          selected: false,
+          year: Number.isInteger(p.year) ? p.year : 0,
+          badge: p.badge || 'Google Scholar',
+          style: ['green', 'blue', 'slate'].includes(p.style) ? p.style : 'green',
+          title: p.title,
+          authors: p.authors || 'Google Scholar profile',
+          venue: p.venue || 'Google Scholar record',
+          titleUrl: p.titleUrl || data.profile_url,
+          links: Array.isArray(p.links) ? p.links : [{ label: 'Google Scholar', url: data.profile_url, kind: 'ext' }]
+        });
+        paperTitles.add(normalize(p.title));
+      });
+
+      const patentTitles = new Set(PATENTS.map(p => normalize(p.title)));
+      (Array.isArray(data.patents) ? data.patents : []).forEach(p => {
+        if (!p || !p.title || patentTitles.has(normalize(p.title))) return;
+        PATENTS.push({
+          year: Number.isInteger(p.year) ? p.year : 0,
+          id: p.id || '',
+          url: p.url || '',
+          title: p.title,
+          hvp: false
+        });
+        patentTitles.add(normalize(p.title));
+      });
+
+      const paperCount = PUBLICATIONS.filter(p => p.type !== 'thesis').length;
+      const patentCount = PATENTS.length;
+      const paperTotal = document.getElementById('paper-total');
+      const patentTotal = document.getElementById('patent-total');
+      const patentSectionTotal = document.getElementById('patent-section-total');
+      if (paperTotal) paperTotal.textContent = String(paperCount);
+      if (patentTotal) patentTotal.textContent = String(patentCount);
+      if (patentSectionTotal) patentSectionTotal.textContent = patentCount + ' patents';
+
+      document.querySelector('[data-filter="selected"]').textContent = `Selected (${PUBLICATIONS.filter(p => p.selected).length})`;
+      document.querySelector('[data-filter="all"]').textContent = `All (${paperCount})`;
+      document.querySelector('[data-filter="journal"]').textContent = `Journals (${PUBLICATIONS.filter(p => p.type === 'journal').length})`;
+      document.querySelector('[data-filter="conference"]').textContent = `Conferences (${PUBLICATIONS.filter(p => p.type === 'conference').length})`;
+      document.querySelector('[data-filter="thesis"]').textContent = `Theses (${PUBLICATIONS.filter(p => p.type === 'thesis').length})`;
+      renderPubs();
+      renderPatents();
+    })().catch(error => console.warn('Unable to load new Google Scholar records:', error));
 
     // ---- Copy Email ----
     document.getElementById('copy-email-btn').addEventListener('click', () => {
