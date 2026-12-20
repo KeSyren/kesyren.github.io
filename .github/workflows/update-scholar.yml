@@ -2,7 +2,7 @@ name: Update Google Scholar metrics
 
 on:
   # GitHub scheduled workflows run from the repository's default branch.
-  # After this workflow is merged into the default branch, it runs daily.
+  # The scheduled workflow is registered from the default branch, but writes to dev.
   schedule:
     - cron: "17 8 * * *"
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: dev
           persist-credentials: true
 
       - name: Set up Python
