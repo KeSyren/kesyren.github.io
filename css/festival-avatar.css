@@ -1,0 +1,74 @@
+/* Festival Avatar — additive visual treatment for the existing portrait only.
+   The original image remains unchanged; overlays are translucent and never add objects. */
+.festival-avatar-frame {
+  position: relative;
+  isolation: isolate;
+}
+.festival-avatar-frame > img,
+.festival-avatar-frame > div {
+  position: relative;
+  z-index: 0;
+}
+.festival-avatar-frame::before,
+.festival-avatar-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 500ms ease, background 500ms ease;
+}
+.festival-avatar-frame::before {
+  background: var(--festival-wash, transparent);
+  mix-blend-mode: soft-light;
+  opacity: 0.88;
+}
+.festival-avatar-frame::after {
+  background: var(--festival-glow, transparent);
+  mix-blend-mode: screen;
+  opacity: 0.52;
+}
+
+/* Spring Festival / Lunar New Year: restrained vermilion and antique gold. */
+.festival-avatar-frame[data-festival="spring-festival"] {
+  --festival-wash: linear-gradient(135deg, rgba(151, 22, 35, .58), rgba(220, 154, 65, .24) 52%, rgba(111, 24, 28, .34));
+  --festival-glow: radial-gradient(circle at 22% 22%, rgba(255, 220, 145, .62), transparent 30%), radial-gradient(circle at 78% 76%, rgba(255, 174, 93, .34), transparent 38%);
+}
+/* Mid-Autumn: moonlit indigo with warm amber light. */
+.festival-avatar-frame[data-festival="mid-autumn"] {
+  --festival-wash: linear-gradient(145deg, rgba(30, 45, 93, .42), rgba(210, 151, 76, .34), rgba(35, 43, 85, .3));
+  --festival-glow: radial-gradient(circle at 76% 22%, rgba(255, 224, 163, .72), transparent 34%), radial-gradient(circle at 18% 82%, rgba(150, 171, 220, .3), transparent 36%);
+}
+/* Dragon Boat: jade, river blue, and a quiet silk-like sheen. */
+.festival-avatar-frame[data-festival="dragon-boat"] {
+  --festival-wash: linear-gradient(135deg, rgba(18, 105, 91, .48), rgba(75, 157, 165, .28), rgba(22, 73, 102, .34));
+  --festival-glow: radial-gradient(circle at 24% 24%, rgba(180, 232, 194, .48), transparent 32%), radial-gradient(circle at 82% 76%, rgba(105, 201, 204, .34), transparent 38%);
+}
+/* Independence Day: balanced red, ivory, and blue ambient grading. */
+.festival-avatar-frame[data-festival="independence-day"] {
+  --festival-wash: linear-gradient(135deg, rgba(151, 35, 52, .42), rgba(245, 241, 226, .22) 48%, rgba(38, 69, 132, .48));
+  --festival-glow: radial-gradient(circle at 18% 24%, rgba(255, 225, 207, .45), transparent 30%), radial-gradient(circle at 82% 72%, rgba(139, 177, 255, .48), transparent 38%);
+}
+/* Halloween: aubergine shadow and muted copper light. */
+.festival-avatar-frame[data-festival="halloween"] {
+  --festival-wash: linear-gradient(145deg, rgba(73, 36, 88, .5), rgba(194, 91, 34, .32), rgba(39, 27, 56, .42));
+  --festival-glow: radial-gradient(circle at 76% 24%, rgba(255, 172, 89, .58), transparent 34%), radial-gradient(circle at 20% 80%, rgba(172, 112, 205, .32), transparent 38%);
+}
+/* Thanksgiving: autumn amber, russet, and soft golden-hour light. */
+.festival-avatar-frame[data-festival="thanksgiving"] {
+  --festival-wash: linear-gradient(135deg, rgba(139, 67, 36, .42), rgba(220, 153, 68, .36), rgba(89, 57, 43, .3));
+  --festival-glow: radial-gradient(circle at 24% 22%, rgba(255, 218, 145, .58), transparent 34%), radial-gradient(circle at 80% 78%, rgba(202, 113, 61, .34), transparent 38%);
+}
+/* Christmas: evergreen, cranberry, and champagne highlights. */
+.festival-avatar-frame[data-festival="christmas"] {
+  --festival-wash: linear-gradient(135deg, rgba(24, 83, 65, .48), rgba(177, 57, 63, .28), rgba(27, 67, 61, .38));
+  --festival-glow: radial-gradient(circle at 22% 24%, rgba(255, 226, 174, .58), transparent 32%), radial-gradient(circle at 78% 78%, rgba(228, 239, 218, .4), transparent 38%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-avatar-frame::before,
+  .festival-avatar-frame::after {
+    transition: none;
+  }
+}
