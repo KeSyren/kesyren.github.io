@@ -21,7 +21,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: main
           persist-credentials: true
 
       - name: Set up Python
