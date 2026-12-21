@@ -14,16 +14,16 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
+      nightMode: 'class',
       theme: {
         extend: {
           colors: {
-            gblue: { DEFAULT: '#4285F4', dark: '#1A73E8', soft: '#E8F0FE', onDark: '#8AB4F8' },
-            gred: { DEFAULT: '#EA4335', dark: '#D93025', soft: '#FCE8E6', onDark: '#F28B82' },
-            ggreen: { DEFAULT: '#34A853', dark: '#1E8E3E', soft: '#E6F4EA', onDark: '#81C995' },
+            gblue: { DEFAULT: '#4285F4', night: '#1A73E8', soft: '#E8F0FE', onnight: '#8AB4F8' },
+            gred: { DEFAULT: '#EA4335', night: '#D93025', soft: '#FCE8E6', onnight: '#F28B82' },
+            ggreen: { DEFAULT: '#34A853', night: '#1E8E3E', soft: '#E6F4EA', onnight: '#81C995' },
             gsurface: { DEFAULT: '#FFFFFF', alt: '#F8F9FA', hover: '#F1F3F4', border: '#DADCE0' },
             gink: { DEFAULT: '#202124', muted: '#5F6368', subtle: '#80868B' },
-            gdark: { DEFAULT: '#202124', card: '#292A2D', hover: '#303134', border: '#3C4043' },
+            gnight: { DEFAULT: '#202124', card: '#292A2D', hover: '#303134', border: '#3C4043' },
           },
           fontFamily: {
             display: ['"DM Sans"', 'Roboto', 'system-ui', 'sans-serif'],
@@ -34,8 +34,8 @@
       },
     };
     (function () {
-      if (localStorage.getItem('theme-qing-mc') === 'dark') {
-        document.documentElement.classList.add('dark');
+      if (localStorage.getItem('theme-qing-mc') === 'night') {
+        document.documentElement.classList.add('night');
       }
       const acc = localStorage.getItem('accent-qing-mc');
       if (acc) document.documentElement.setAttribute('data-accent', acc);
@@ -46,33 +46,33 @@
     /* Dynamic Google Material Control Accent Tokens (Zero Yellow) */
     :root {
       --accent: #4285F4;
-      --accent-dark: #1A73E8;
+      --accent-night: #1A73E8;
       --accent-soft: #E8F0FE;
-      --accent-on-dark: #8AB4F8;
+      --accent-on-night: #8AB4F8;
       --accent-rgb: 66, 133, 244;
     }
     html[data-accent="green"] {
       --accent: #34A853;
-      --accent-dark: #1E8E3E;
+      --accent-night: #1E8E3E;
       --accent-soft: #E6F4EA;
-      --accent-on-dark: #81C995;
+      --accent-on-night: #81C995;
       --accent-rgb: 52, 168, 83;
     }
     html[data-accent="red"] {
       --accent: #EA4335;
-      --accent-dark: #D93025;
+      --accent-night: #D93025;
       --accent-soft: #FCE8E6;
-      --accent-on-dark: #F28B82;
+      --accent-on-night: #F28B82;
       --accent-rgb: 234, 67, 53;
     }
 
-    .accent-bg { background-color: var(--accent-dark); color: #ffffff; }
+    .accent-bg { background-color: var(--accent-night); color: #ffffff; }
     .accent-bg:hover { filter: brightness(0.92); }
-    .accent-text { color: var(--accent-dark); }
-    .dark .accent-text { color: var(--accent-on-dark); }
-    .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent-dark); }
-    .dark .accent-soft-bg { background-color: rgba(var(--accent-rgb), 0.16); color: var(--accent-on-dark); }
-    .dark .text-gink-subtle { color: #9AA0A6; }
+    .accent-text { color: var(--accent-night); }
+    .night .accent-text { color: var(--accent-on-night); }
+    .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent-night); }
+    .night .accent-soft-bg { background-color: rgba(var(--accent-rgb), 0.16); color: var(--accent-on-night); }
+    .night .text-gink-subtle { color: #9AA0A6; }
     .accent-ring { border-color: rgba(var(--accent-rgb), 0.35); }
 
     /* Signature top Google 3-color bar */
@@ -90,7 +90,7 @@
     .g-card:hover {
       box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.16), 0 4px 12px 2px rgba(60, 64, 67, 0.09);
     }
-    .dark .g-card:hover {
+    .night .g-card:hover {
       box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.45);
       border-color: #5F6368;
     }
@@ -109,7 +109,7 @@
       cursor: pointer;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-    .dark .m3-switch {
+    .night .m3-switch {
       background-color: #3C4043;
       border-color: #80868B;
     }
@@ -121,10 +121,10 @@
       transform: translateX(3px);
       transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
     }
-    .dark .m3-switch .m3-thumb { background-color: #BDC1C6; }
+    .night .m3-switch .m3-thumb { background-color: #BDC1C6; }
     .m3-switch[aria-checked="true"] {
-      background-color: var(--accent-dark);
-      border-color: var(--accent-dark);
+      background-color: var(--accent-night);
+      border-color: var(--accent-night);
     }
     .m3-switch[aria-checked="true"].switch-red {
       background-color: #D93025;
@@ -149,11 +149,11 @@
 
     /* Active Navigation Pill */
     .nav-pill.active {
-      color: var(--accent-dark);
+      color: var(--accent-night);
       background-color: var(--accent-soft);
     }
-    .dark .nav-pill.active {
-      color: var(--accent-on-dark);
+    .night .nav-pill.active {
+      color: var(--accent-on-night);
       background-color: rgba(var(--accent-rgb), 0.16);
     }
 
@@ -188,16 +188,16 @@
   </style>
   <link rel="stylesheet" href="./css/festival-avatar.css" />
 </head>
-<body class="relative min-h-screen bg-white text-gink antialiased transition-colors duration-200 selection:bg-gblue-soft selection:text-gblue-dark dark:bg-gdark dark:text-[#E8EAED] dark:selection:bg-gblue/30 dark:selection:text-white">
+<body class="relative min-h-screen bg-white text-gink antialiased transition-colors duration-200 selection:bg-gblue-soft selection:text-gblue-night night:bg-gnight night:text-[#E8EAED] night:selection:bg-gblue/30 night:selection:text-white">
 
   <!-- Signature Top Google Accent Strip -->
   <div class="google-topbar fixed inset-x-0 top-0 z-50 h-1 transition-all duration-300 no-print"></div>
 
   <!-- Subtle Interactive Neural Graph Canvas -->
-  <canvas id="neural-canvas" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] w-full opacity-55 transition-opacity duration-300 dark:opacity-35"></canvas>
+  <canvas id="neural-canvas" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] w-full opacity-55 transition-opacity duration-300 night:opacity-35"></canvas>
 
   <!-- Always-Visible Sticky Google Material Navigation Bar -->
-  <nav class="sticky top-1 z-40 border-b border-gsurface-border/85 bg-white/95 backdrop-blur-md dark:border-gdark-border dark:bg-gdark/95 no-print" aria-label="Section navigation">
+  <nav class="sticky top-1 z-40 border-b border-gsurface-border/85 bg-white/95 backdrop-blur-md night:border-gnight-border night:bg-gnight/95 no-print" aria-label="Section navigation">
     <div class="mx-auto max-w-6xl">
       <div class="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
         <a href="#top" class="flex shrink-0 items-center gap-2.5">
@@ -206,43 +206,43 @@
             <span class="h-2.5 w-2.5 rounded-full bg-gred"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-ggreen"></span>
           </span>
-          <span class="font-display text-base font-bold tracking-tight text-gink dark:text-white">
+          <span class="font-display text-base font-bold tracking-tight text-gink night:text-white">
             <span class="accent-text">Q</span>ing Wang
           </span>
-          <span class="hidden rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[10px] text-gink-muted ring-1 ring-gsurface-border sm:inline dark:bg-gdark-card dark:text-[#9AA0A6] dark:ring-gdark-border">HKU · AI</span>
+          <span class="hidden rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[10px] text-gink-muted ring-1 ring-gsurface-border sm:inline night:bg-gnight-card night:text-[#9AA0A6] night:ring-gnight-border">HKU · AI</span>
         </a>
 
         <!-- Desktop Full Section Links -->
         <div class="hidden items-center gap-1 lg:flex">
-          <a href="#top" class="nav-pill active inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#top" class="nav-pill active inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-gblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
             About
           </a>
-          <a href="#news" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#news" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-gred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/></svg>
             News
           </a>
-          <a href="#experience" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#experience" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-gblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
             Experience
           </a>
-          <a href="#publications" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#publications" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-ggreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             Papers
           </a>
-          <a href="#patents" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#patents" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-gred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             Patents
           </a>
-          <a href="#talks" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#talks" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-gblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
             Talks
           </a>
-          <a href="#students" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#students" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-ggreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
             Honors
           </a>
-          <a href="#visitors" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+          <a href="#visitors" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 text-gred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
             Geo
           </a>
@@ -251,29 +251,29 @@
         <!-- Right Quick Search + Theme Icon -->
         <div class="flex shrink-0 items-center gap-1.5">
           <a href="#publications" onclick="setTimeout(()=>document.getElementById('pub-search').focus(),180)"
-             class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-gsurface-alt px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition">
+             class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-gsurface-alt px-3 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6] night:hover:bg-gnight-hover transition">
             <svg class="h-3.5 w-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span class="hidden sm:inline">Search</span>
-            <kbd class="hidden rounded bg-white px-1.5 font-mono text-[10px] ring-1 ring-gsurface-border sm:inline dark:bg-gdark dark:ring-gdark-border">/</kbd>
+            <kbd class="hidden rounded bg-white px-1.5 font-mono text-[10px] ring-1 ring-gsurface-border sm:inline night:bg-gnight night:ring-gnight-border">/</kbd>
           </a>
-          <button id="theme-toggle-nav" aria-label="Toggle dark mode"
-                  class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gsurface-border bg-white text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-gblue-onDark dark:hover:bg-gdark-hover transition">
-            <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <button id="theme-toggle-nav" aria-label="Toggle night mode"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gsurface-border bg-white text-gink-muted hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight-card night:text-gblue-onnight night:hover:bg-gnight-hover transition">
+            <svg class="h-4 w-4 night:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="hidden h-4 w-4 night:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
         </div>
       </div>
 
       <!-- Mobile & Tablet Always-Visible Scrollable Pill Strip -->
-      <div id="mobile-nav-strip" class="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-gsurface-border/60 px-3 py-1.5 lg:hidden dark:border-gdark-border">
-        <a href="#top" class="nav-pill active inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>About</a>
-        <a href="#news" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gred"></span>News</a>
-        <a href="#experience" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>Experience</a>
-        <a href="#publications" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-ggreen"></span>Papers</a>
-        <a href="#patents" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gred"></span>Patents</a>
-        <a href="#talks" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>Talks</a>
-        <a href="#students" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-ggreen"></span>Honors</a>
-        <a href="#visitors" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gred"></span>Geo</a>
+      <div id="mobile-nav-strip" class="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-gsurface-border/60 px-3 py-1.5 lg:hidden night:border-gnight-border">
+        <a href="#top" class="nav-pill active inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>About</a>
+        <a href="#news" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gred"></span>News</a>
+        <a href="#experience" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>Experience</a>
+        <a href="#publications" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-ggreen"></span>Papers</a>
+        <a href="#patents" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gred"></span>Patents</a>
+        <a href="#talks" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gblue"></span>Talks</a>
+        <a href="#students" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-ggreen"></span>Honors</a>
+        <a href="#visitors" class="nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition"><span class="h-2 w-2 rounded-full bg-gred"></span>Geo</a>
       </div>
     </div>
   </nav>
@@ -285,22 +285,22 @@
     <section class="space-y-4">
       <div class="grid items-start gap-4 lg:grid-cols-12 xl:gap-5">
         <!-- Profile Card -->
-        <div class="g-card self-start overflow-hidden rounded-3xl border border-gsurface-border bg-white lg:col-span-7 dark:border-gdark-border dark:bg-gdark-card">
+        <div class="g-card self-start overflow-hidden rounded-3xl border border-gsurface-border bg-white lg:col-span-7 night:border-gnight-border night:bg-gnight-card">
           <div class="google-topbar h-1.5 w-full transition-all duration-300"></div>
           <div class="p-5 sm:p-7">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
               <!-- Portrait -->
               <div class="relative shrink-0">
-                <div class="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gblue-soft shadow-md ring-2 ring-gblue/40 dark:border-gdark-card dark:bg-gdark dark:ring-gblue-onDark/40 festival-avatar-frame">
+                <div class="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gblue-soft shadow-md ring-2 ring-gblue/40 night:border-gnight-card night:bg-gnight night:ring-gblue-onnight/40 festival-avatar-frame">
                   <img
                     src="https://kesyren.github.io/img/qing.jpg"
                     alt="Dr. Qing Wang"
                     class="h-full w-full object-cover"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
-                  <div class="hidden h-full w-full items-center justify-center font-display text-2xl font-bold text-gblue-dark dark:text-gblue-onDark">QW</div>
+                  <div class="hidden h-full w-full items-center justify-center font-display text-2xl font-bold text-gblue-night night:text-gblue-onnight">QW</div>
                 </div>
-                <a href="https://kesyren.github.io/download/certificate/IEEE_MEMIEEE500_Senior_Member_2026.pdf" target="_blank" rel="noopener noreferrer" title="IEEE Senior Member Certificate (2026)" class="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-ggreen text-white shadow hover:scale-105 transition dark:border-gdark-card">
+                <a href="https://kesyren.github.io/download/certificate/IEEE_MEMIEEE500_Senior_Member_2026.pdf" target="_blank" rel="noopener noreferrer" title="IEEE Senior Member Certificate (2026)" class="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-ggreen text-white shadow hover:scale-105 transition night:border-gnight-card">
                   <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 </a>
               </div>
@@ -311,7 +311,7 @@
                   IEEE Senior Member · 2026
                 </a>
 
-                <h1 class="mt-2.5 font-display text-3xl font-bold tracking-tight text-gink sm:text-4xl dark:text-white">
+                <h1 class="mt-2.5 font-display text-3xl font-bold tracking-tight text-gink sm:text-4xl night:text-white">
                   Dr. Qing Wang <span class="font-sans text-xl font-normal text-gink-subtle">王卿</span>
                 </h1>
                 <p class="accent-text mt-1 flex flex-wrap items-center gap-1.5 text-sm font-medium transition-colors">
@@ -319,13 +319,13 @@
                   <a href="https://saasweb.hku.hk/staff/qwang/" target="_blank" rel="noopener noreferrer" class="hover:underline">Honorary Research Associate</a> · School of Computing &amp; Data Science, <a href="https://www.hku.hk/" target="_blank" rel="noopener noreferrer" class="hover:underline">HKU</a>
                 </p>
 
-                <p class="mt-3 text-[14px] leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
+                <p class="mt-3 text-[14px] leading-relaxed text-gink-muted night:text-[#BDC1C6]">
                   Building trustworthy, efficient, and adaptive AI systems that learn from limited feedback in complex real-world environments.
-                  Research spans <strong class="font-medium text-gink dark:text-white">sequential decision-making</strong>,
-                  <strong class="font-medium text-gink dark:text-white">reinforcement learning</strong>,
-                  <strong class="font-medium text-gink dark:text-white">causal inference</strong>, and
-                  <strong class="font-medium text-gink dark:text-white">generative AI models</strong>.
-                  Ph.D. in CS (<a href="https://www.cis.fiu.edu/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">FIU</a>, 2018); formerly <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">IBM Research</a> &amp; Silicon Valley Lab.
+                  Research spans <strong class="font-medium text-gink night:text-white">sequential decision-making</strong>,
+                  <strong class="font-medium text-gink night:text-white">reinforcement learning</strong>,
+                  <strong class="font-medium text-gink night:text-white">causal inference</strong>, and
+                  <strong class="font-medium text-gink night:text-white">generative AI models</strong>.
+                  Ph.D. in CS (<a href="https://www.cis.fiu.edu/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">FIU</a>, 2018); formerly <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">IBM Research</a> &amp; Silicon Valley Lab.
                 </p>
 
                 <!-- Action Pills (All Real Verified Links) -->
@@ -336,22 +336,22 @@
                     HKU Profile
                   </a>
                   <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1.5 rounded-full bg-ggreen-dark px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-[#137333] transition">
+                     class="inline-flex items-center gap-1.5 rounded-full bg-ggreen-night px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-[#137333] transition">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                     Google Scholar
                   </a>
                   <a href="https://kesyren.github.io/download/Wang,%20Qing_CV_cn2026.pdf" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark dark:text-[#E8EAED] dark:hover:bg-gdark-hover transition">
+                     class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight night:text-[#E8EAED] night:hover:bg-gnight-hover transition">
                     <svg class="h-3.5 w-3.5 text-gred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                     CV (PDF)
                   </a>
                   <a href="https://orcid.org/0000-0001-5421-5515" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark dark:text-[#E8EAED] dark:hover:bg-gdark-hover transition">
+                     class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight night:text-[#E8EAED] night:hover:bg-gnight-hover transition">
                     <span class="h-2 w-2 rounded-full bg-ggreen"></span>
                     ORCID
                   </a>
                   <a href="https://www.linkedin.com/in/qing-wang-672b0896/" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark dark:text-[#E8EAED] dark:hover:bg-gdark-hover transition">
+                     class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight night:text-[#E8EAED] night:hover:bg-gnight-hover transition">
                     <span class="h-2 w-2 rounded-full bg-gblue"></span>
                     LinkedIn
                   </a>
@@ -367,9 +367,9 @@
 
         <!-- Right Metrics Column -->
         <div class="grid content-start gap-3 lg:col-span-5">
-          <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-labelledby="research-impact-title" aria-label="View Qing Wang's Google Scholar profile and research metrics" class="g-card block rounded-2xl border border-gsurface-border bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gblue dark:border-gdark-border dark:bg-gdark-card sm:p-5">
+          <a href="https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-labelledby="research-impact-title" aria-label="View Qing Wang's Google Scholar profile and research metrics" class="g-card block rounded-2xl border border-gsurface-border bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gblue night:border-gnight-border night:bg-gnight-card sm:p-5">
             <div class="flex items-center gap-2.5">
-              <h2 id="research-impact-title" class="font-display text-sm font-semibold text-gink dark:text-white">Research Impact</h2>
+              <h2 id="research-impact-title" class="font-display text-sm font-semibold text-gink night:text-white">Research Impact</h2>
               <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gblue text-white shadow-sm">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 3v18h18"/>
@@ -378,42 +378,42 @@
                 </svg>
               </span>
             </div>
-            <div class="mt-4 grid grid-cols-3 divide-x divide-gsurface-border dark:divide-gdark-border">
+            <div class="mt-4 grid grid-cols-3 divide-x divide-gsurface-border night:divide-gnight-border">
               <div class="min-w-0 px-3 first:pl-0 sm:px-5">
-                <p id="scholar-h-index" class="font-display text-3xl font-bold text-gblue-dark dark:text-gblue-onDark">16</p>
-                <p class="mt-1 text-xs text-gink-muted dark:text-[#9AA0A6]">H-index</p>
+                <p id="scholar-h-index" class="font-display text-3xl font-bold text-gblue-night night:text-gblue-onnight">16</p>
+                <p class="mt-1 text-xs text-gink-muted night:text-[#9AA0A6]">H-index</p>
               </div>
               <div class="min-w-0 px-3 sm:px-5">
-                <p id="scholar-i10-index" class="font-display text-3xl font-bold text-gred-dark dark:text-gred-onDark">—</p>
-                <p class="mt-1 text-xs text-gink-muted dark:text-[#9AA0A6]">i10-index</p>
+                <p id="scholar-i10-index" class="font-display text-3xl font-bold text-gred-night night:text-gred-onnight">—</p>
+                <p class="mt-1 text-xs text-gink-muted night:text-[#9AA0A6]">i10-index</p>
               </div>
               <div class="min-w-0 px-3 sm:px-5">
-                <p id="scholar-citations" class="font-display text-3xl font-bold text-ggreen-dark dark:text-ggreen-onDark">—</p>
-                <p class="mt-1 text-xs text-gink-muted dark:text-[#9AA0A6]">Citations</p>
+                <p id="scholar-citations" class="font-display text-3xl font-bold text-ggreen-night night:text-ggreen-onnight">—</p>
+                <p class="mt-1 text-xs text-gink-muted night:text-[#9AA0A6]">Citations</p>
               </div>
             </div>
           </a>
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <a href="#patents" class="g-card block rounded-2xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <a href="#patents" class="g-card block rounded-2xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <div class="flex items-center justify-between">
-                <p class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">Patents</p>
+                <p class="text-[11px] font-medium text-gink-muted night:text-[#9AA0A6]">Patents</p>
                 <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gred text-white shadow-sm">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </span>
               </div>
-              <p class="mt-2 font-display text-2xl font-bold text-gred-dark dark:text-gred-onDark">14</p>
+              <p class="mt-2 font-display text-2xl font-bold text-gred-night night:text-gred-onnight">14</p>
               <p class="text-[11px] text-gink-subtle">3 High-Value</p>
             </a>
 
-            <a href="#publications" class="g-card block rounded-2xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <a href="#publications" class="g-card block rounded-2xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <div class="flex items-center justify-between">
-                <p class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">Papers</p>
+                <p class="text-[11px] font-medium text-gink-muted night:text-[#9AA0A6]">Papers</p>
                 <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ggreen text-white shadow-sm">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </span>
               </div>
-              <p class="mt-2 font-display text-2xl font-bold text-ggreen-dark dark:text-ggreen-onDark">23</p>
+              <p class="mt-2 font-display text-2xl font-bold text-ggreen-night night:text-ggreen-onnight">23</p>
               <p class="text-[11px] text-gink-subtle">+2 Theses</p>
             </a>
 
@@ -429,30 +429,30 @@
             </a>
           </div>
 
-          <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 dark:border-gdark-border dark:bg-gdark-card">
+          <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 night:border-gnight-border night:bg-gnight-card">
             <div class="flex items-center gap-2">
-              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ggreen-soft text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ggreen-soft text-ggreen-night night:bg-ggreen/20 night:text-ggreen-onnight">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg>
               </span>
-              <p class="text-xs font-semibold text-gink dark:text-white">Mission &amp; Focus</p>
+              <p class="text-xs font-semibold text-gink night:text-white">Mission &amp; Focus</p>
             </div>
-            <p class="mt-2 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
-              Dedicated to fostering the next generation of <strong class="font-medium text-gink dark:text-white">women AI scientists</strong>.
+            <p class="mt-2 text-xs leading-relaxed text-gink-muted night:text-[#BDC1C6]">
+              Dedicated to fostering the next generation of <strong class="font-medium text-gink night:text-white">women AI scientists</strong>.
             </p>
             <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium">
-              <span class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark">Bandits &amp; RL</span>
-              <span class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark">Causal AI</span>
-              <span class="rounded-full bg-gred-soft px-2.5 py-0.5 text-gred-dark dark:bg-gred/20 dark:text-gred-onDark">LLMs</span>
-              <span class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark">GenAI</span>
-              <span class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark">AIOps</span>
+              <span class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-night night:bg-gblue/20 night:text-gblue-onnight">Bandits &amp; RL</span>
+              <span class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-night night:bg-ggreen/20 night:text-ggreen-onnight">Causal AI</span>
+              <span class="rounded-full bg-gred-soft px-2.5 py-0.5 text-gred-night night:bg-gred/20 night:text-gred-onnight">LLMs</span>
+              <span class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-night night:bg-gblue/20 night:text-gblue-onnight">GenAI</span>
+              <span class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-night night:bg-ggreen/20 night:text-ggreen-onnight">AIOps</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- INTERACTIVE MATERIAL CONTROL DOCK -->
-      <div class="control-dock flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gsurface-border bg-gsurface-alt px-5 py-3 dark:border-gdark-border dark:bg-gdark-card no-print">
-        <div class="flex items-center gap-2 text-xs font-medium text-gink dark:text-white">
+      <div class="control-dock flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gsurface-border bg-gsurface-alt px-5 py-3 night:border-gnight-border night:bg-gnight-card no-print">
+        <div class="flex items-center gap-2 text-xs font-medium text-gink night:text-white">
           <svg class="accent-text h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
           <span>Display Controls</span>
         </div>
@@ -460,8 +460,8 @@
         <div class="flex flex-wrap items-center gap-5">
           <!-- Google Color Accent Control -->
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">Accent</span>
-            <div class="inline-flex rounded-full border border-gsurface-border bg-white p-0.5 dark:border-gdark-border dark:bg-gdark" role="group" aria-label="Accent color">
+            <span class="text-[11px] font-medium text-gink-muted night:text-[#9AA0A6]">Accent</span>
+            <div class="inline-flex rounded-full border border-gsurface-border bg-white p-0.5 night:border-gnight-border night:bg-gnight" role="group" aria-label="Accent color">
               <button data-accent-btn="multi" class="accent-opt inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition">
                 <span class="flex gap-0.5"><i class="h-2 w-2 rounded-full bg-gblue"></i><i class="h-2 w-2 rounded-full bg-gred"></i><i class="h-2 w-2 rounded-full bg-ggreen"></i></span>
                 Multi
@@ -480,16 +480,16 @@
 
           <!-- Neural Graph Signal Switch -->
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">Neural Signal</span>
+            <span class="text-[11px] font-medium text-gink-muted night:text-[#9AA0A6]">Neural Signal</span>
             <button id="signal-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle neural background animation" class="m3-switch">
               <span class="m3-thumb"></span>
             </button>
           </div>
 
-          <!-- Dark Mode Switch -->
+          <!-- night Mode Switch -->
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-medium text-gink-muted dark:text-[#9AA0A6]">Dark</span>
-            <button id="dark-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" class="m3-switch">
+            <span class="text-[11px] font-medium text-gink-muted night:text-[#9AA0A6]">night</span>
+            <button id="night-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle night mode" class="m3-switch">
               <span class="m3-thumb"></span>
             </button>
           </div>
@@ -497,12 +497,12 @@
       </div>
 
       <!-- Recognition Highlights Strip -->
-      <div class="flex flex-wrap items-center gap-2.5 rounded-2xl border border-gsurface-border bg-white px-5 py-3 text-xs text-gink-muted dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6]">
+      <div class="flex flex-wrap items-center gap-2.5 rounded-2xl border border-gsurface-border bg-white px-5 py-3 text-xs text-gink-muted night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6]">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-ggreen px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           Highlights
         </span>
-        <span>IBM Research Accomplishment Award (Watson AIOps) · IBM Outstanding Technical Achievement Award · <a href="https://www.cis.fiu.edu/scis-2018-awards-ceremony/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">FIU Overall Outstanding Graduate Student Award</a> · <a href="https://kesyren.github.io/download/certificate/IEEESCC_bestpaper_2017.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">IEEE SCC Best Student Paper Award</a></span>
+        <span>IBM Research Accomplishment Award (Watson AIOps) · IBM Outstanding Technical Achievement Award · <a href="https://www.cis.fiu.edu/scis-2018-awards-ceremony/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">FIU Overall Outstanding Graduate Student Award</a> · <a href="https://kesyren.github.io/download/certificate/IEEESCC_bestpaper_2017.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">IEEE SCC Best Student Paper Award</a></span>
       </div>
     </section>
 
@@ -514,17 +514,17 @@
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
           </div>
           <div>
-            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-dark dark:text-gred-onDark">01 · Activity Log</p>
-            <h2 class="font-display text-2xl font-bold text-gink dark:text-white">News &amp; Milestones</h2>
+            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-night night:text-gred-onnight">01 · Activity Log</p>
+            <h2 class="font-display text-2xl font-bold text-gink night:text-white">News &amp; Milestones</h2>
           </div>
         </div>
 
-        <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 dark:border-gdark-border dark:bg-gdark-card no-print">
-          <button id="news-recent-btn" class="rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition">Recent (6)</button>
-          <button id="news-all-btn" class="rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition">All (13)</button>
+        <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 night:border-gnight-border night:bg-gnight-card no-print">
+          <button id="news-recent-btn" class="rounded-full bg-gred-night px-3.5 py-1 text-xs font-medium text-white transition">Recent (6)</button>
+          <button id="news-all-btn" class="rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink night:text-[#BDC1C6] night:hover:text-white transition">All (13)</button>
         </div>
       </div>
-      <div id="news-list" class="g-card mt-5 divide-y divide-gsurface-border/70 rounded-2xl border border-gsurface-border bg-white dark:divide-gdark-border dark:border-gdark-border dark:bg-gdark-card"></div>
+      <div id="news-list" class="g-card mt-5 divide-y divide-gsurface-border/70 rounded-2xl border border-gsurface-border bg-white night:divide-gnight-border night:border-gnight-border night:bg-gnight-card"></div>
     </section>
 
     <!-- 3. EXPERIENCE & EDUCATION (Google Blue) -->
@@ -534,136 +534,136 @@
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
         </div>
         <div>
-          <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gblue-dark dark:text-gblue-onDark">02 · Trajectory</p>
-          <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Experience &amp; Education</h2>
+          <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gblue-night night:text-gblue-onnight">02 · Trajectory</p>
+          <h2 class="font-display text-2xl font-bold text-gink night:text-white">Experience &amp; Education</h2>
         </div>
       </div>
 
       <div class="mt-6 space-y-4">
-        <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-gblue bg-white p-5 sm:p-6 dark:border-gdark-border dark:border-l-gblue-onDark dark:bg-gdark-card">
+        <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-gblue bg-white p-5 sm:p-6 night:border-gnight-border night:border-l-gblue-onnight night:bg-gnight-card">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="flex items-center gap-2.5 font-display text-base font-bold text-gink dark:text-white">
-              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gblue-soft text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark">
+            <h3 class="flex items-center gap-2.5 font-display text-base font-bold text-gink night:text-white">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gblue-soft text-gblue-night night:bg-gblue/20 night:text-gblue-onnight">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
               </span>
-              <span><a href="https://saasweb.hku.hk/staff/qwang/" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-dark hover:underline dark:hover:text-gblue-onDark">Honorary Research Associate</a> · <a href="https://www.hku.hk/" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-dark hover:underline dark:hover:text-gblue-onDark">The University of Hong Kong</a></span>
+              <span><a href="https://saasweb.hku.hk/staff/qwang/" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-night hover:underline night:hover:text-gblue-onnight">Honorary Research Associate</a> · <a href="https://www.hku.hk/" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-night hover:underline night:hover:text-gblue-onnight">The University of Hong Kong</a></span>
             </h3>
-            <span class="rounded-full bg-gblue-soft px-3 py-1 font-mono text-[11px] font-medium text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark">Jul 2025 — Present</span>
+            <span class="rounded-full bg-gblue-soft px-3 py-1 font-mono text-[11px] font-medium text-gblue-night night:bg-gblue/20 night:text-gblue-onnight">Jul 2025 — Present</span>
           </div>
           <p class="mt-1.5 text-xs text-gink-subtle">School of Computing &amp; Data Science · Dept. of Statistics &amp; Actuarial Science · Remote (CA, USA)</p>
-          <p class="mt-2.5 text-sm leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
+          <p class="mt-2.5 text-sm leading-relaxed text-gink-muted night:text-[#BDC1C6]">
             Conducting foundational and applied AI research in LLMs, large-scale data mining, multi-armed bandits, causal inference, and generative models.
           </p>
           <div class="mt-3 flex flex-wrap gap-2 no-print">
-            <a href="https://saasweb.hku.hk/staff/qwang/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-gblue-soft px-2.5 py-0.5 text-[11px] font-medium text-gblue-dark hover:underline dark:bg-gblue/20 dark:text-gblue-onDark">HKU Staff Profile ↗</a>
-            <a href="https://aas.hku.hk/important-academic-dates/#tab-id-3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-gsurface-alt px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-dark hover:underline dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6] dark:hover:text-gblue-onDark">Important Academic Dates 2026–27 ↗</a>
+            <a href="https://saasweb.hku.hk/staff/qwang/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-gblue-soft px-2.5 py-0.5 text-[11px] font-medium text-gblue-night hover:underline night:bg-gblue/20 night:text-gblue-onnight">HKU Staff Profile ↗</a>
+            <a href="https://aas.hku.hk/important-academic-dates/#tab-id-3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-gsurface-alt px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-night hover:underline night:border-gnight-border night:bg-gnight night:text-[#BDC1C6] night:hover:text-gblue-onnight">Important Academic Dates 2026–27 ↗</a>
           </div>
         </div>
 
-        <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-ggreen bg-white p-5 sm:p-6 dark:border-gdark-border dark:border-l-ggreen-onDark dark:bg-gdark-card">
+        <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-ggreen bg-white p-5 sm:p-6 night:border-gnight-border night:border-l-ggreen-onnight night:bg-gnight-card">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="flex items-center gap-2.5 font-display text-base font-bold text-gink dark:text-white">
-              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ggreen-soft text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark">
+            <h3 class="flex items-center gap-2.5 font-display text-base font-bold text-gink night:text-white">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ggreen-soft text-ggreen-night night:bg-ggreen/20 night:text-ggreen-onnight">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2M20 9h2m-2 6h2"/></svg>
               </span>
               Senior Data Scientist · IBM Silicon Valley Lab
             </h3>
-            <span class="rounded-full bg-gsurface-hover px-3 py-1 font-mono text-[11px] text-gink-muted dark:bg-gdark-hover dark:text-[#BDC1C6]">Nov 2021 — May 2025</span>
+            <span class="rounded-full bg-gsurface-hover px-3 py-1 font-mono text-[11px] text-gink-muted night:bg-gnight-hover night:text-[#BDC1C6]">Nov 2021 — May 2025</span>
           </div>
           <p class="mt-1.5 text-xs text-gink-subtle">San Jose, CA, USA</p>
-          <p class="mt-2.5 text-sm leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
+          <p class="mt-2.5 text-sm leading-relaxed text-gink-muted night:text-[#BDC1C6]">
             Developed AI capabilities for enterprise data privacy governance across structured and unstructured data, including BERT-based sequence labeling for Personal Information (PI) detection.
           </p>
         </div>
 
-        <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-gred bg-white p-5 sm:p-6 dark:border-gdark-border dark:border-l-gred-onDark dark:bg-gdark-card">
+        <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-gred bg-white p-5 sm:p-6 night:border-gnight-border night:border-l-gred-onnight night:bg-gnight-card">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="flex items-center gap-2.5 font-display text-base font-bold text-gink dark:text-white">
-              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gred-soft text-gred-dark dark:bg-gred/20 dark:text-gred-onDark">
+            <h3 class="flex items-center gap-2.5 font-display text-base font-bold text-gink night:text-white">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gred-soft text-gred-night night:bg-gred/20 night:text-gred-onnight">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6m-5 0v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
               </span>
-              Postdoctoral Researcher · <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-dark hover:underline dark:hover:text-gblue-onDark">IBM T.J. Watson Research Center</a>
+              Postdoctoral Researcher · <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-night hover:underline night:hover:text-gblue-onnight">IBM T.J. Watson Research Center</a>
             </h3>
-            <span class="rounded-full bg-gsurface-hover px-3 py-1 font-mono text-[11px] text-gink-muted dark:bg-gdark-hover dark:text-[#BDC1C6]">Mar 2019 — Nov 2021</span>
+            <span class="rounded-full bg-gsurface-hover px-3 py-1 font-mono text-[11px] text-gink-muted night:bg-gnight-hover night:text-[#BDC1C6]">Mar 2019 — Nov 2021</span>
           </div>
-          <p class="mt-1.5 text-xs text-gink-subtle">Cognitive Service Foundation Team · Yorktown Heights, NY, USA · <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">IBM Research Profile ↗</a> · <a href="https://en.wikipedia.org/wiki/Thomas_J._Watson_Research_Center" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Watson Research Center ↗</a></p>
+          <p class="mt-1.5 text-xs text-gink-subtle">Cognitive Service Foundation Team · Yorktown Heights, NY, USA · <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">IBM Research Profile ↗</a> · <a href="https://en.wikipedia.org/wiki/Thomas_J._Watson_Research_Center" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Watson Research Center ↗</a></p>
           <div class="mt-4 grid gap-3 sm:grid-cols-3">
-            <div class="rounded-xl border border-gblue/15 bg-gblue-soft/65 p-3.5 dark:border-gblue/30 dark:bg-gblue/15">
-              <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gblue-dark dark:text-gblue-onDark">
+            <div class="rounded-xl border border-gblue/15 bg-gblue-soft/65 p-3.5 night:border-gblue/30 night:bg-gblue/15">
+              <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gblue-night night:text-gblue-onnight">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 LOGS
               </p>
-              <p class="mt-1 text-xs font-semibold text-gink dark:text-white">Log-Based Understanding</p>
-              <p class="mt-1 text-[11px] leading-relaxed text-gink-muted dark:text-[#BDC1C6]">Modeling unstructured logs for anomaly detection and latent state inference.</p>
+              <p class="mt-1 text-xs font-semibold text-gink night:text-white">Log-Based Understanding</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-gink-muted night:text-[#BDC1C6]">Modeling unstructured logs for anomaly detection and latent state inference.</p>
             </div>
-            <div class="rounded-xl border border-ggreen/15 bg-ggreen-soft/65 p-3.5 dark:border-ggreen/30 dark:bg-ggreen/15">
-              <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-ggreen-dark dark:text-ggreen-onDark">
+            <div class="rounded-xl border border-ggreen/15 bg-ggreen-soft/65 p-3.5 night:border-ggreen/30 night:bg-ggreen/15">
+              <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-ggreen-night night:text-ggreen-onnight">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
                 CAUSALITY
               </p>
-              <p class="mt-1 text-xs font-semibold text-gink dark:text-white">Causal Microservice Graphs</p>
-              <p class="mt-1 text-[11px] leading-relaxed text-gink-muted dark:text-[#BDC1C6]">Inferring causal dependency graphs from observational data for root-cause analysis.</p>
+              <p class="mt-1 text-xs font-semibold text-gink night:text-white">Causal Microservice Graphs</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-gink-muted night:text-[#BDC1C6]">Inferring causal dependency graphs from observational data for root-cause analysis.</p>
             </div>
-            <div class="rounded-xl border border-gred/15 bg-gred-soft/65 p-3.5 dark:border-gred/30 dark:bg-gred/15">
-              <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gred-dark dark:text-gred-onDark">
+            <div class="rounded-xl border border-gred/15 bg-gred-soft/65 p-3.5 night:border-gred/30 night:bg-gred/15">
+              <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gred-night night:text-gred-onnight">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                 DIAGNOSIS
               </p>
-              <p class="mt-1 text-xs font-semibold text-gink dark:text-white">Data-Driven Diagnosis</p>
-              <p class="mt-1 text-[11px] leading-relaxed text-gink-muted dark:text-[#BDC1C6]">Fusing heterogeneous logs, metrics, and alerts for automated incident triage.</p>
+              <p class="mt-1 text-xs font-semibold text-gink night:text-white">Data-Driven Diagnosis</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-gink-muted night:text-[#BDC1C6]">Fusing heterogeneous logs, metrics, and alerts for automated incident triage.</p>
             </div>
           </div>
         </div>
 
         <div class="grid gap-4 md:grid-cols-2">
-          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 dark:border-gdark-border dark:bg-gdark-card">
-            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gblue-dark dark:text-gblue-onDark">
+          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 night:border-gnight-border night:bg-gnight-card">
+            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gblue-night night:text-gblue-onnight">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4"/></svg>
               SUMMERS 2016 · 2017 · 2018
             </p>
-            <h3 class="mt-1 font-display text-sm font-bold text-gink dark:text-white">Research Intern · IBM T.J. Watson</h3>
-            <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
-              <li><strong class="text-gink dark:text-white">'18:</strong> Bandit AI-skills orchestration; weakly supervised logical learning (NeurIPS Wkshp '19, <a href="https://kesyren.github.io/download/paper/AISTAR_An_Intelligent_System_for_Online_IT_Ticket_Automation_Recommendation.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">IEEE BigData '18</a>).</li>
-              <li><strong class="text-gink dark:text-white">'17:</strong> Hierarchical contextual bandits for IT automation (<a href="https://kesyren.github.io/download/paper/hmab_sdm18.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">SIAM SDM '18</a>).</li>
-              <li><strong class="text-gink dark:text-white">'16:</strong> Ontology &amp; knowledge base construction (<a href="https://kesyren.github.io/download/paper/IEEESCC2017.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">IEEE SCC '17</a>, <a href="https://kesyren.github.io/download/certificate/IEEESCC_bestpaper_2017.pdf" target="_blank" rel="noopener noreferrer" class="italic text-gred-dark hover:underline dark:text-gred-onDark">Best Student Paper</a>).</li>
+            <h3 class="mt-1 font-display text-sm font-bold text-gink night:text-white">Research Intern · IBM T.J. Watson</h3>
+            <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-gink-muted night:text-[#BDC1C6]">
+              <li><strong class="text-gink night:text-white">'18:</strong> Bandit AI-skills orchestration; weakly supervised logical learning (NeurIPS Wkshp '19, <a href="https://kesyren.github.io/download/paper/AISTAR_An_Intelligent_System_for_Online_IT_Ticket_Automation_Recommendation.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">IEEE BigData '18</a>).</li>
+              <li><strong class="text-gink night:text-white">'17:</strong> Hierarchical contextual bandits for IT automation (<a href="https://kesyren.github.io/download/paper/hmab_sdm18.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">SIAM SDM '18</a>).</li>
+              <li><strong class="text-gink night:text-white">'16:</strong> Ontology &amp; knowledge base construction (<a href="https://kesyren.github.io/download/paper/IEEESCC2017.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">IEEE SCC '17</a>, <a href="https://kesyren.github.io/download/certificate/IEEESCC_bestpaper_2017.pdf" target="_blank" rel="noopener noreferrer" class="italic text-gred-night hover:underline night:text-gred-onnight">Best Student Paper</a>).</li>
             </ul>
           </div>
 
-          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 dark:border-gdark-border dark:bg-gdark-card">
-            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-ggreen-dark dark:text-ggreen-onDark">
+          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 night:border-gnight-border night:bg-gnight-card">
+            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-ggreen-night night:text-ggreen-onnight">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
               AUG 2014 — DEC 2018 · EDUCATION
             </p>
-            <h3 class="mt-1 font-display text-sm font-bold text-gink dark:text-white">Ph.D. in CS · <a href="https://www.cis.fiu.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-dark hover:underline dark:hover:text-gblue-onDark">Florida International University</a></h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
-              Knowledge Discovery Research Group, Discovery Lab (Advisor: <a href="https://people.cis.fiu.edu/iyengar/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">Prof. S. S. Iyengar</a>). Built the online Log Mining System (2D/3D visualization, temporal &amp; association mining), interactive bandit recommenders, and <a href="http://users.cis.fiu.edu/~rfang/courses/CAP5610/2015sp/project/CAP%205610%20Machine%20Learning%20Student%20project/Medical%20Image%20Classification/index.html" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">AI + Healthcare projects</a>.
+            <h3 class="mt-1 font-display text-sm font-bold text-gink night:text-white">Ph.D. in CS · <a href="https://www.cis.fiu.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-night hover:underline night:hover:text-gblue-onnight">Florida International University</a></h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-gink-muted night:text-[#BDC1C6]">
+              Knowledge Discovery Research Group, Discovery Lab (Advisor: <a href="https://people.cis.fiu.edu/iyengar/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">Prof. S. S. Iyengar</a>). Built the online Log Mining System (2D/3D visualization, temporal &amp; association mining), interactive bandit recommenders, and <a href="http://users.cis.fiu.edu/~rfang/courses/CAP5610/2015sp/project/CAP%205610%20Machine%20Learning%20Student%20project/Medical%20Image%20Classification/index.html" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">AI + Healthcare projects</a>.
             </p>
             <div class="mt-2.5 flex flex-wrap gap-1.5 no-print">
-              <a href="https://digitalscholarship.fiu.edu/record/12503?ln=en&v=pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-ggreen-soft px-2.5 py-0.5 text-[11px] font-medium text-ggreen-dark hover:underline dark:bg-ggreen/20 dark:text-ggreen-onDark">Ph.D. Dissertation (PDF)</a>
-              <a href="https://kesyren.github.io/download/ppt/Introduction%20to%20Contextual%20Multi-bandit%20Algorithm.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-gblue-soft px-2.5 py-0.5 text-[11px] font-medium text-gblue-dark hover:underline dark:bg-gblue/20 dark:text-gblue-onDark">Bandit Slides (PDF)</a>
-              <a href="http://users.cis.fiu.edu/~rfang/courses/CAP5610/2015sp/project/CAP%205610%20Machine%20Learning%20Student%20project/Medical%20Image%20Classification/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-white px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-dark hover:underline dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6] dark:hover:text-gblue-onDark">AI + Healthcare Project ↗</a>
+              <a href="https://digitalscholarship.fiu.edu/record/12503?ln=en&v=pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-ggreen-soft px-2.5 py-0.5 text-[11px] font-medium text-ggreen-night hover:underline night:bg-ggreen/20 night:text-ggreen-onnight">Ph.D. Dissertation (PDF)</a>
+              <a href="https://kesyren.github.io/download/ppt/Introduction%20to%20Contextual%20Multi-bandit%20Algorithm.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-gblue-soft px-2.5 py-0.5 text-[11px] font-medium text-gblue-night hover:underline night:bg-gblue/20 night:text-gblue-onnight">Bandit Slides (PDF)</a>
+              <a href="http://users.cis.fiu.edu/~rfang/courses/CAP5610/2015sp/project/CAP%205610%20Machine%20Learning%20Student%20project/Medical%20Image%20Classification/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-white px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-night hover:underline night:border-gnight-border night:bg-gnight night:text-[#BDC1C6] night:hover:text-gblue-onnight">AI + Healthcare Project ↗</a>
             </div>
           </div>
 
-          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 dark:border-gdark-border dark:bg-gdark-card">
-            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gred-dark dark:text-gred-onDark">
+          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 night:border-gnight-border night:bg-gnight-card">
+            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-gred-night night:text-gred-onnight">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               2011 — 2014 · INDUSTRY
             </p>
-            <h3 class="mt-1 font-display text-sm font-bold text-gink dark:text-white">Sogou (2013–14) &amp; IBM SPSS Intern (2011–12)</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
+            <h3 class="mt-1 font-display text-sm font-bold text-gink night:text-white">Sogou (2013–14) &amp; IBM SPSS Intern (2011–12)</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-gink-muted night:text-[#BDC1C6]">
               Java/Spring interface &amp; GUI automation testing for Sogou User Passport (Beijing); XML-driven automated testing framework for IBM SPSS CADS (Xi'an).
             </p>
           </div>
 
-          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 dark:border-gdark-border dark:bg-gdark-card">
-            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-ggreen-dark dark:text-ggreen-onDark">
+          <div class="g-card rounded-2xl border border-gsurface-border bg-gsurface-alt p-5 night:border-gnight-border night:bg-gnight-card">
+            <p class="flex items-center gap-1.5 font-mono text-[10px] font-semibold text-ggreen-night night:text-ggreen-onnight">
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
               EDUCATION
             </p>
-            <h3 class="mt-1 font-display text-sm font-bold text-gink dark:text-white">M.E. (Xidian Univ., 2013) &amp; B.S. (Zhengzhou Univ.)</h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
-              Master's thesis: <a href="https://kesyren.github.io/download/paper/Master_Thesis_2013.png" target="_blank" rel="noopener noreferrer" class="italic text-gblue-dark hover:underline dark:text-gblue-onDark">Quantum Neural Networks: Research and Applications in Weather Prediction</a>.
+            <h3 class="mt-1 font-display text-sm font-bold text-gink night:text-white">M.E. (Xidian Univ., 2013) &amp; B.S. (Zhengzhou Univ.)</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-gink-muted night:text-[#BDC1C6]">
+              Master's thesis: <a href="https://kesyren.github.io/download/paper/Master_Thesis_2013.png" target="_blank" rel="noopener noreferrer" class="italic text-gblue-night hover:underline night:text-gblue-onnight">Quantum Neural Networks: Research and Applications in Weather Prediction</a>.
             </p>
           </div>
         </div>
@@ -678,32 +678,32 @@
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
           <div>
-            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-ggreen-dark dark:text-ggreen-onDark">03 · Research Output</p>
-            <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Publications</h2>
-            <p class="text-xs text-gink-subtle">Showing <span id="pub-count" class="font-semibold text-ggreen-dark dark:text-ggreen-onDark">0</span> results</p>
+            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-ggreen-night night:text-ggreen-onnight">03 · Research Output</p>
+            <h2 class="font-display text-2xl font-bold text-gink night:text-white">Publications</h2>
+            <p class="text-xs text-gink-subtle">Showing <span id="pub-count" class="font-semibold text-ggreen-night night:text-ggreen-onnight">0</span> results</p>
           </div>
         </div>
 
-        <div class="g-search flex w-full items-center gap-2 rounded-full border border-gsurface-border bg-white px-4 py-2 sm:w-80 dark:border-gdark-border dark:bg-gdark-card no-print">
+        <div class="g-search flex w-full items-center gap-2 rounded-full border border-gsurface-border bg-white px-4 py-2 sm:w-80 night:border-gnight-border night:bg-gnight-card no-print">
           <svg class="accent-text h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="pub-search" type="search" placeholder="Search papers, venues, years..."
-                 class="w-full bg-transparent text-xs text-gink placeholder-gink-subtle focus:outline-none dark:text-white dark:placeholder-[#9AA0A6]" />
-          <kbd class="hidden rounded bg-gsurface-alt px-1.5 py-0.5 font-mono text-[10px] text-gink-subtle ring-1 ring-gsurface-border sm:inline dark:bg-gdark dark:ring-gdark-border">/</kbd>
+                 class="w-full bg-transparent text-xs text-gink placeholder-gink-subtle focus:outline-none night:text-white night:placeholder-[#9AA0A6]" />
+          <kbd class="hidden rounded bg-gsurface-alt px-1.5 py-0.5 font-mono text-[10px] text-gink-subtle ring-1 ring-gsurface-border sm:inline night:bg-gnight night:ring-gnight-border">/</kbd>
         </div>
       </div>
 
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap gap-2">
-          <button data-filter="selected" class="filter-btn rounded-full bg-ggreen-dark px-4 py-1.5 text-xs font-medium text-white shadow-sm transition"></button>
-          <button data-filter="all" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
-          <button data-filter="journal" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
-          <button data-filter="conference" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
-          <button data-filter="thesis" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition"></button>
+          <button data-filter="selected" class="filter-btn rounded-full bg-ggreen-night px-4 py-1.5 text-xs font-medium text-white shadow-sm transition"></button>
+          <button data-filter="all" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6] night:hover:bg-gnight-hover transition"></button>
+          <button data-filter="journal" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6] night:hover:bg-gnight-hover transition"></button>
+          <button data-filter="conference" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6] night:hover:bg-gnight-hover transition"></button>
+          <button data-filter="thesis" class="filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6] night:hover:bg-gnight-hover transition"></button>
         </div>
 
-        <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 dark:border-gdark-border dark:bg-gdark-card" role="group" aria-label="Publication density">
-          <button id="view-cards-btn" class="rounded-full bg-white px-3 py-1 text-[11px] font-medium text-gink shadow-sm dark:bg-gdark dark:text-white transition">Cards</button>
-          <button id="view-compact-btn" class="rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition">Compact</button>
+        <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 night:border-gnight-border night:bg-gnight-card" role="group" aria-label="Publication density">
+          <button id="view-cards-btn" class="rounded-full bg-white px-3 py-1 text-[11px] font-medium text-gink shadow-sm night:bg-gnight night:text-white transition">Cards</button>
+          <button id="view-compact-btn" class="rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition">Compact</button>
         </div>
       </div>
 
@@ -718,14 +718,14 @@
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
           <div>
-            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-dark dark:text-gred-onDark">04 · Intellectual Property</p>
-            <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Selected Patents</h2>
-            <p class="text-xs text-gink-subtle">14 patents · <span class="font-medium text-gred-dark dark:text-gred-onDark">3 High Value Patents</span></p>
+            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-night night:text-gred-onnight">04 · Intellectual Property</p>
+            <h2 class="font-display text-2xl font-bold text-gink night:text-white">Selected Patents</h2>
+            <p class="text-xs text-gink-subtle">14 patents · <span class="font-medium text-gred-night night:text-gred-onnight">3 High Value Patents</span></p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5 rounded-full border border-gsurface-border bg-gsurface-alt px-3.5 py-1.5 dark:border-gdark-border dark:bg-gdark-card no-print">
-          <span class="text-xs font-medium text-gink dark:text-white">High Value Only</span>
+        <div class="flex items-center gap-2.5 rounded-full border border-gsurface-border bg-gsurface-alt px-3.5 py-1.5 night:border-gnight-border night:bg-gnight-card no-print">
+          <span class="text-xs font-medium text-gink night:text-white">High Value Only</span>
           <button id="hvp-switch" type="button" role="switch" aria-checked="false" aria-label="Show only High Value Patents" class="m3-switch switch-red">
             <span class="m3-thumb"></span>
           </button>
@@ -741,96 +741,96 @@
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
         </div>
         <div>
-          <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gblue-dark dark:text-gblue-onDark">05 · Community &amp; Keynotes</p>
-          <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Talks &amp; Professional Service</h2>
+          <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gblue-night night:text-gblue-onnight">05 · Community &amp; Keynotes</p>
+          <h2 class="font-display text-2xl font-bold text-gink night:text-white">Talks &amp; Professional Service</h2>
         </div>
       </div>
 
       <div class="mt-5 grid gap-4 lg:grid-cols-12">
         <div class="space-y-3 lg:col-span-7">
-          <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-gblue bg-white p-4 dark:border-gdark-border dark:border-l-gblue-onDark dark:bg-gdark-card">
+          <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-gblue bg-white p-4 night:border-gnight-border night:border-l-gblue-onnight night:bg-gnight-card">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="font-mono text-[10px] font-semibold text-gblue-dark dark:text-gblue-onDark">JUN 2026 · LIVERMORE, CA</p>
-              <a href="https://kesyren.github.io/download/talk/CASIS%202026%20Agenda.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-gblue-soft px-2.5 py-0.5 text-[11px] font-medium text-gblue-dark hover:underline dark:bg-gblue/20 dark:text-gblue-onDark no-print">Talk Agenda (PDF) ↗</a>
+              <p class="font-mono text-[10px] font-semibold text-gblue-night night:text-gblue-onnight">JUN 2026 · LIVERMORE, CA</p>
+              <a href="https://kesyren.github.io/download/talk/CASIS%202026%20Agenda.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-gblue-soft px-2.5 py-0.5 text-[11px] font-medium text-gblue-night hover:underline night:bg-gblue/20 night:text-gblue-onnight no-print">Talk Agenda (PDF) ↗</a>
             </div>
-            <p class="mt-1 text-sm font-semibold text-gink dark:text-white">Graph Grammar Learning for Automatic Circuit Generation</p>
-            <p class="text-xs text-gink-subtle"><a href="https://www.llnl.gov/" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Lawrence Livermore National Laboratory</a> (LLNL), 30th CASIS Workshop</p>
+            <p class="mt-1 text-sm font-semibold text-gink night:text-white">Graph Grammar Learning for Automatic Circuit Generation</p>
+            <p class="text-xs text-gink-subtle"><a href="https://www.llnl.gov/" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Lawrence Livermore National Laboratory</a> (LLNL), 30th CASIS Workshop</p>
           </div>
-          <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-ggreen bg-white p-4 dark:border-gdark-border dark:border-l-ggreen-onDark dark:bg-gdark-card">
+          <div class="g-card rounded-2xl border border-gsurface-border border-l-4 border-l-ggreen bg-white p-4 night:border-gnight-border night:border-l-ggreen-onnight night:bg-gnight-card">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="font-mono text-[10px] font-semibold text-ggreen-dark dark:text-ggreen-onDark">MAY 2024 · SINGAPORE</p>
+              <p class="font-mono text-[10px] font-semibold text-ggreen-night night:text-ggreen-onnight">MAY 2024 · SINGAPORE</p>
               <div class="flex flex-wrap gap-1.5 no-print">
-                <a href="https://kesyren.github.io/download/paper/www24/2024_WWW_badge.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-ggreen-soft px-2.5 py-0.5 text-[11px] font-medium text-ggreen-dark hover:underline dark:bg-ggreen/20 dark:text-ggreen-onDark">Talk Badge ↗</a>
-                <a href="https://kesyren.github.io/download/paper/GRACE%EF%BC%9AGenerating%20Cause%20and%20Effect%20of%20Disaster%20Sub-Events%20from%20Social%20Media%20Text.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-gsurface-alt px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-dark hover:underline dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6] dark:hover:text-gblue-onDark">Paper (PDF)</a>
+                <a href="https://kesyren.github.io/download/paper/www24/2024_WWW_badge.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-ggreen-soft px-2.5 py-0.5 text-[11px] font-medium text-ggreen-night hover:underline night:bg-ggreen/20 night:text-ggreen-onnight">Talk Badge ↗</a>
+                <a href="https://kesyren.github.io/download/paper/GRACE%EF%BC%9AGenerating%20Cause%20and%20Effect%20of%20Disaster%20Sub-Events%20from%20Social%20Media%20Text.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-gsurface-border bg-gsurface-alt px-2.5 py-0.5 text-[11px] font-medium text-gink-muted hover:text-gblue-night hover:underline night:border-gnight-border night:bg-gnight night:text-[#BDC1C6] night:hover:text-gblue-onnight">Paper (PDF)</a>
               </div>
             </div>
-            <p class="mt-1 text-sm font-semibold text-gink dark:text-white">GRACE: Generating Cause and Effect of Disaster Sub-Events from Social Media Text</p>
-            <p class="text-xs text-gink-subtle">Demo Presentation, <a href="https://www2024.thewebconf.org/" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">The ACM Web Conference (WWW 2024)</a></p>
+            <p class="mt-1 text-sm font-semibold text-gink night:text-white">GRACE: Generating Cause and Effect of Disaster Sub-Events from Social Media Text</p>
+            <p class="text-xs text-gink-subtle">Demo Presentation, <a href="https://www2024.thewebconf.org/" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">The ACM Web Conference (WWW 2024)</a></p>
           </div>
           <div class="grid gap-2.5 sm:grid-cols-2">
-            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <p class="font-mono text-[10px] text-gink-subtle">NOV 2021 · SREconference@IBM</p>
-              <p class="mt-1 text-xs font-medium text-gink dark:text-white">Fault-injection based Causal Learning for Cloud Applications</p>
+              <p class="mt-1 text-xs font-medium text-gink night:text-white">Fault-injection based Causal Learning for Cloud Applications</p>
               <div class="mt-1.5 flex flex-wrap gap-2 text-[11px] no-print">
-                <a href="https://kesyren.github.io/download/paper/2023AAAI.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-dark hover:underline dark:text-ggreen-onDark">[Paper]</a>
+                <a href="https://kesyren.github.io/download/paper/2023AAAI.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-night hover:underline night:text-ggreen-onnight">[Paper]</a>
               </div>
             </div>
-            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <p class="font-mono text-[10px] text-gink-subtle">SEP 2021 · IEEE CLOUD</p>
-              <p class="mt-1 text-xs font-medium text-gink dark:text-white">Detecting Causal Structure on Microservices Using Granger Causality</p>
+              <p class="mt-1 text-xs font-medium text-gink night:text-white">Detecting Causal Structure on Microservices Using Granger Causality</p>
               <div class="mt-1.5 flex flex-wrap gap-2 text-[11px] no-print">
-                <a href="https://kesyren.github.io/download/paper/2021IEEECLOUD.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-dark hover:underline dark:text-ggreen-onDark">[Paper]</a>
-                <a href="https://kesyren.github.io/download/ppt/CLOUD2021.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">[Slides]</a>
-                <a href="https://github.com/KeSyren/paper-GC" target="_blank" rel="noopener noreferrer" class="font-medium text-gink-muted hover:underline dark:text-[#BDC1C6]">[Code]</a>
+                <a href="https://kesyren.github.io/download/paper/2021IEEECLOUD.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-night hover:underline night:text-ggreen-onnight">[Paper]</a>
+                <a href="https://kesyren.github.io/download/ppt/CLOUD2021.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">[Slides]</a>
+                <a href="https://github.com/KeSyren/paper-GC" target="_blank" rel="noopener noreferrer" class="font-medium text-gink-muted hover:underline night:text-[#BDC1C6]">[Code]</a>
               </div>
             </div>
-            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <p class="font-mono text-[10px] text-gink-subtle">JUN 2019 · IBM NE Academy</p>
-              <p class="mt-1 text-xs font-medium text-gink dark:text-white">Taking Digital Service by Storm: from Traditional AI to Deep AI</p>
+              <p class="mt-1 text-xs font-medium text-gink night:text-white">Taking Digital Service by Storm: from Traditional AI to Deep AI</p>
             </div>
-            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <p class="font-mono text-[10px] text-gink-subtle">DEC 2018 · IEEE BigData</p>
-              <p class="mt-1 text-xs font-medium text-gink dark:text-white">AISTAR: Online IT Ticket Automation Recommendation</p>
+              <p class="mt-1 text-xs font-medium text-gink night:text-white">AISTAR: Online IT Ticket Automation Recommendation</p>
               <div class="mt-1.5 flex flex-wrap gap-2 text-[11px] no-print">
-                <a href="https://kesyren.github.io/download/paper/AISTAR_An_Intelligent_System_for_Online_IT_Ticket_Automation_Recommendation.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-dark hover:underline dark:text-ggreen-onDark">[Paper]</a>
-                <a href="https://ieeexplore.ieee.org/abstract/document/8622446" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">[IEEE Xplore]</a>
+                <a href="https://kesyren.github.io/download/paper/AISTAR_An_Intelligent_System_for_Online_IT_Ticket_Automation_Recommendation.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-night hover:underline night:text-ggreen-onnight">[Paper]</a>
+                <a href="https://ieeexplore.ieee.org/abstract/document/8622446" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">[IEEE Xplore]</a>
               </div>
             </div>
-            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <p class="font-mono text-[10px] text-gink-subtle">AUG 2017 · ACM SIGKDD</p>
-              <p class="mt-1 text-xs font-medium text-gink dark:text-white">STAR: A System for Ticket Analysis and Resolution</p>
+              <p class="mt-1 text-xs font-medium text-gink night:text-white">STAR: A System for Ticket Analysis and Resolution</p>
               <div class="mt-1.5 flex flex-wrap gap-2 text-[11px] no-print">
-                <a href="https://kesyren.github.io/download/paper/2017KDD.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-dark hover:underline dark:text-ggreen-onDark">[Paper]</a>
-                <a href="https://kesyren.github.io/download/ppt/2017KDD_poster.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">[Poster]</a>
+                <a href="https://kesyren.github.io/download/paper/2017KDD.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-ggreen-night hover:underline night:text-ggreen-onnight">[Paper]</a>
+                <a href="https://kesyren.github.io/download/ppt/2017KDD_poster.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">[Poster]</a>
               </div>
             </div>
-            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 dark:border-gdark-border dark:bg-gdark-card">
+            <div class="g-card rounded-xl border border-gsurface-border bg-gsurface-alt p-3.5 night:border-gnight-border night:bg-gnight-card">
               <p class="font-mono text-[10px] text-gink-subtle">JUN 2016 · IBM Intern Wkshp</p>
-              <p class="mt-1 text-xs font-medium text-gink dark:text-white">Ontology-based Ticket Recommendation Using Problem Inference</p>
+              <p class="mt-1 text-xs font-medium text-gink night:text-white">Ontology-based Ticket Recommendation Using Problem Inference</p>
             </div>
           </div>
         </div>
 
         <div class="space-y-4 lg:col-span-5">
-          <div class="g-card rounded-2xl border border-gsurface-border bg-white p-5 dark:border-gdark-border dark:bg-gdark-card">
-            <p class="flex items-center gap-2 text-xs font-semibold text-gblue-dark dark:text-gblue-onDark">
+          <div class="g-card rounded-2xl border border-gsurface-border bg-white p-5 night:border-gnight-border night:bg-gnight-card">
+            <p class="flex items-center gap-2 text-xs font-semibold text-gblue-night night:text-gblue-onnight">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               Leadership &amp; Reviewing
             </p>
-            <ul class="mt-3 space-y-2 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
-              <li><strong class="font-medium text-gink dark:text-white">Patent Review Committee:</strong> <a href="https://www.linkedin.com/pulse/ibm-gold-level-idt-badge-what-exactly-behind-christian/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">IBM IDT</a> AI–Reinforcement Learning Track (2023–2025)</li>
-              <li><strong class="font-medium text-gink dark:text-white">Session Chair:</strong> ICSOC 2021 · IEEE BigData 2018</li>
-              <li><strong class="font-medium text-gink dark:text-white">Reviewer (2016–2026):</strong> SIGKDD, CIKM, ICDM, ECIR, AAAI, IJCAI, EMNLP</li>
+            <ul class="mt-3 space-y-2 text-xs leading-relaxed text-gink-muted night:text-[#BDC1C6]">
+              <li><strong class="font-medium text-gink night:text-white">Patent Review Committee:</strong> <a href="https://www.linkedin.com/pulse/ibm-gold-level-idt-badge-what-exactly-behind-christian/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">IBM IDT</a> AI–Reinforcement Learning Track (2023–2025)</li>
+              <li><strong class="font-medium text-gink night:text-white">Session Chair:</strong> ICSOC 2021 · IEEE BigData 2018</li>
+              <li><strong class="font-medium text-gink night:text-white">Reviewer (2016–2026):</strong> SIGKDD, CIKM, ICDM, ECIR, AAAI, IJCAI, EMNLP</li>
             </ul>
           </div>
 
-          <div class="g-card rounded-2xl border border-gsurface-border bg-white p-5 dark:border-gdark-border dark:bg-gdark-card">
-            <p class="flex items-center gap-2 text-xs font-semibold text-ggreen-dark dark:text-ggreen-onDark">
+          <div class="g-card rounded-2xl border border-gsurface-border bg-white p-5 night:border-gnight-border night:bg-gnight-card">
+            <p class="flex items-center gap-2 text-xs font-semibold text-ggreen-night night:text-ggreen-onnight">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               Program Committee
             </p>
-            <div class="mt-3 space-y-1.5 font-mono text-[11px] text-gink-muted dark:text-[#BDC1C6]">
-              <div class="flex gap-3"><span class="font-semibold text-ggreen-dark dark:text-ggreen-onDark">2026</span><span>ICDM</span></div>
+            <div class="mt-3 space-y-1.5 font-mono text-[11px] text-gink-muted night:text-[#BDC1C6]">
+              <div class="flex gap-3"><span class="font-semibold text-ggreen-night night:text-ggreen-onnight">2026</span><span>ICDM</span></div>
               <div class="flex gap-3"><span class="text-gink-subtle">2024</span><span>CIKM, JAIR</span></div>
               <div class="flex gap-3"><span class="text-gink-subtle">2023</span><span>CIKM, JAIR</span></div>
               <div class="flex gap-3"><span class="text-gink-subtle">2022</span><span>AAAI, CIKM, PKDD, DSHealth@KDD</span></div>
@@ -849,69 +849,69 @@
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
         </div>
         <div>
-          <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-ggreen-dark dark:text-ggreen-onDark">06 · Lab &amp; Recognition</p>
-          <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Mentoring &amp; Honors</h2>
+          <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-ggreen-night night:text-ggreen-onnight">06 · Lab &amp; Recognition</p>
+          <h2 class="font-display text-2xl font-bold text-gink night:text-white">Mentoring &amp; Honors</h2>
         </div>
       </div>
 
-      <h3 class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gink-muted dark:text-[#9AA0A6]">
+      <h3 class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gink-muted night:text-[#9AA0A6]">
         <svg class="h-4 w-4 text-gblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
         Master's Students
       </h3>
       <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 dark:border-gdark-border dark:bg-gdark-card">
+        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 night:border-gnight-border night:bg-gnight-card">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-display text-sm font-bold text-gink dark:text-white">Huiying Wang</h4>
+            <h4 class="font-display text-sm font-bold text-gink night:text-white">Huiying Wang</h4>
             <span class="rounded-full bg-ggreen px-2 py-0.5 text-[10px] font-semibold text-white">Outstanding</span>
           </div>
-          <p class="text-[11px] text-gink-subtle"><a href="https://www.xmu.edu.cn/" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Xiamen University ↗</a></p>
-          <p class="mt-2 text-xs text-gink-muted dark:text-[#BDC1C6]"><a href="https://www.sciencedirect.com/journal/neurocomputing" target="_blank" rel="noopener noreferrer" class="hover:underline">Neurocomputing '26</a> — <a href="https://kesyren.github.io/download/paper/Neurocomputing2026.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Dynamic Interest Drift Detection (PDF)</a></p>
+          <p class="text-[11px] text-gink-subtle"><a href="https://www.xmu.edu.cn/" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Xiamen University ↗</a></p>
+          <p class="mt-2 text-xs text-gink-muted night:text-[#BDC1C6]"><a href="https://www.sciencedirect.com/journal/neurocomputing" target="_blank" rel="noopener noreferrer" class="hover:underline">Neurocomputing '26</a> — <a href="https://kesyren.github.io/download/paper/Neurocomputing2026.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Dynamic Interest Drift Detection (PDF)</a></p>
         </div>
-        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 dark:border-gdark-border dark:bg-gdark-card">
-          <h4 class="font-display text-sm font-bold text-gink dark:text-white">Xinxi Jiang</h4>
-          <p class="text-[11px] text-gink-subtle"><a href="https://www.xmu.edu.cn/" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Xiamen University ↗</a></p>
-          <p class="mt-2 text-xs text-gink-muted dark:text-[#BDC1C6]"><a href="https://www2024.thewebconf.org/" target="_blank" rel="noopener noreferrer" class="hover:underline">WWW '24</a> — <a href="https://kesyren.github.io/download/paper/GRACE%EF%BC%9AGenerating%20Cause%20and%20Effect%20of%20Disaster%20Sub-Events%20from%20Social%20Media%20Text.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">GRACE: Disaster Sub-Event Cause &amp; Effect (PDF)</a></p>
+        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 night:border-gnight-border night:bg-gnight-card">
+          <h4 class="font-display text-sm font-bold text-gink night:text-white">Xinxi Jiang</h4>
+          <p class="text-[11px] text-gink-subtle"><a href="https://www.xmu.edu.cn/" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Xiamen University ↗</a></p>
+          <p class="mt-2 text-xs text-gink-muted night:text-[#BDC1C6]"><a href="https://www2024.thewebconf.org/" target="_blank" rel="noopener noreferrer" class="hover:underline">WWW '24</a> — <a href="https://kesyren.github.io/download/paper/GRACE%EF%BC%9AGenerating%20Cause%20and%20Effect%20of%20Disaster%20Sub-Events%20from%20Social%20Media%20Text.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">GRACE: Disaster Sub-Event Cause &amp; Effect (PDF)</a></p>
         </div>
-        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 dark:border-gdark-border dark:bg-gdark-card">
-          <h4 class="font-display text-sm font-bold text-gink dark:text-white">Shen Yang</h4>
-          <p class="text-[11px] text-gink-subtle"><a href="https://www.xmu.edu.cn/" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Xiamen University ↗</a></p>
-          <p class="mt-2 text-xs text-gink-muted dark:text-[#BDC1C6]"><a href="https://ecir2023.org/" target="_blank" rel="noopener noreferrer" class="hover:underline">ECIR '23</a> — <a href="https://kesyren.github.io/download/paper/Clustering%20of%20Bandit%20with%20Frequence-Dependent%20Information%20Sharing.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Clustering of Bandits (PDF)</a></p>
+        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 night:border-gnight-border night:bg-gnight-card">
+          <h4 class="font-display text-sm font-bold text-gink night:text-white">Shen Yang</h4>
+          <p class="text-[11px] text-gink-subtle"><a href="https://www.xmu.edu.cn/" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Xiamen University ↗</a></p>
+          <p class="mt-2 text-xs text-gink-muted night:text-[#BDC1C6]"><a href="https://ecir2023.org/" target="_blank" rel="noopener noreferrer" class="hover:underline">ECIR '23</a> — <a href="https://kesyren.github.io/download/paper/Clustering%20of%20Bandit%20with%20Frequence-Dependent%20Information%20Sharing.pdf" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Clustering of Bandits (PDF)</a></p>
         </div>
-        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 dark:border-gdark-border dark:bg-gdark-card">
-          <h4 class="font-display text-sm font-bold text-gink dark:text-white">Bin Li</h4>
-          <p class="text-[11px] text-gink-subtle"><a href="https://www.cuhk.edu.hk/english/index.html" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">The Chinese University of Hong Kong (CUHK) ↗</a></p>
+        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 night:border-gnight-border night:bg-gnight-card">
+          <h4 class="font-display text-sm font-bold text-gink night:text-white">Bin Li</h4>
+          <p class="text-[11px] text-gink-subtle"><a href="https://www.cuhk.edu.hk/english/index.html" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">The Chinese University of Hong Kong (CUHK) ↗</a></p>
         </div>
-        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 dark:border-gdark-border dark:bg-gdark-card">
-          <h4 class="font-display text-sm font-bold text-gink dark:text-white">Yichen He</h4>
-          <p class="text-[11px] text-gink-subtle"><a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener noreferrer" class="text-gblue-dark hover:underline dark:text-gblue-onDark">Nanyang Technological University (NTU) ↗</a></p>
+        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-4 night:border-gnight-border night:bg-gnight-card">
+          <h4 class="font-display text-sm font-bold text-gink night:text-white">Yichen He</h4>
+          <p class="text-[11px] text-gink-subtle"><a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener noreferrer" class="text-gblue-night hover:underline night:text-gblue-onnight">Nanyang Technological University (NTU) ↗</a></p>
         </div>
       </div>
 
-      <h3 class="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gink-muted dark:text-[#9AA0A6]">
+      <h3 class="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gink-muted night:text-[#9AA0A6]">
         <svg class="h-4 w-4 text-ggreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         Honors &amp; Awards
       </h3>
       <div class="mt-3 grid gap-4 md:grid-cols-2">
-        <div class="g-card rounded-2xl border border-gsurface-border border-t-4 border-t-gblue bg-white p-5 dark:border-gdark-border dark:border-t-gblue-onDark dark:bg-gdark-card">
-          <p class="text-xs font-semibold text-gblue-dark dark:text-gblue-onDark">IEEE &amp; IBM Innovation</p>
-          <ul class="mt-3 space-y-2 text-xs text-gink-muted dark:text-[#BDC1C6]">
-            <li><span class="font-mono font-semibold text-gblue-dark dark:text-gblue-onDark">2026</span> · <a href="https://kesyren.github.io/download/certificate/IEEE_MEMIEEE500_Senior_Member_2026.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">IEEE Senior Member (Certificate ↗)</a></li>
+        <div class="g-card rounded-2xl border border-gsurface-border border-t-4 border-t-gblue bg-white p-5 night:border-gnight-border night:border-t-gblue-onnight night:bg-gnight-card">
+          <p class="text-xs font-semibold text-gblue-night night:text-gblue-onnight">IEEE &amp; IBM Innovation</p>
+          <ul class="mt-3 space-y-2 text-xs text-gink-muted night:text-[#BDC1C6]">
+            <li><span class="font-mono font-semibold text-gblue-night night:text-gblue-onnight">2026</span> · <a href="https://kesyren.github.io/download/certificate/IEEE_MEMIEEE500_Senior_Member_2026.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">IEEE Senior Member (Certificate ↗)</a></li>
             <li><span class="font-mono text-gink-subtle">2025</span> · IBM Invention Development Team — Silver Level</li>
             <li><span class="font-mono text-gink-subtle">2023</span> · IBM Invention Development Team — Bronze Level</li>
             <li><span class="font-mono text-gink-subtle">2022</span> · IBM Patent Issuance Award</li>
-            <li><span class="font-mono text-gink-subtle">2021</span> · <strong class="font-medium text-gink dark:text-white">IBM Research Accomplishment Award</strong> (Watson AIOps)</li>
-            <li><span class="font-mono text-gink-subtle">2021</span> · <strong class="font-medium text-gink dark:text-white">IBM Outstanding Technical Achievement Award</strong></li>
+            <li><span class="font-mono text-gink-subtle">2021</span> · <strong class="font-medium text-gink night:text-white">IBM Research Accomplishment Award</strong> (Watson AIOps)</li>
+            <li><span class="font-mono text-gink-subtle">2021</span> · <strong class="font-medium text-gink night:text-white">IBM Outstanding Technical Achievement Award</strong></li>
             <li><span class="font-mono text-gink-subtle">2020–21</span> · IBM 1st, 2nd &amp; 3rd Plateau Invention Achievement Awards</li>
           </ul>
         </div>
-        <div class="g-card rounded-2xl border border-gsurface-border border-t-4 border-t-gred bg-white p-5 dark:border-gdark-border dark:border-t-gred-onDark dark:bg-gdark-card">
-          <p class="text-xs font-semibold text-gred-dark dark:text-gred-onDark">Academic &amp; Conference</p>
-          <ul class="mt-3 space-y-2 text-xs text-gink-muted dark:text-[#BDC1C6]">
+        <div class="g-card rounded-2xl border border-gsurface-border border-t-4 border-t-gred bg-white p-5 night:border-gnight-border night:border-t-gred-onnight night:bg-gnight-card">
+          <p class="text-xs font-semibold text-gred-night night:text-gred-onnight">Academic &amp; Conference</p>
+          <ul class="mt-3 space-y-2 text-xs text-gink-muted night:text-[#BDC1C6]">
             <li><span class="font-mono text-gink-subtle">2019</span> · NeurIPS Travel Award</li>
-            <li><span class="font-mono text-gink-subtle">2018</span> · <a href="https://www.cis.fiu.edu/scis-2018-awards-ceremony/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">FIU Overall Outstanding Graduate Student Award ↗</a> <a href="https://kesyren.github.io/download/certificate/SCIS%202018%20Awards%20Ceremony%20-%20Knight%20Foun...%20of%20Computing%20and%20Information%20Sciences.pdf" target="_blank" rel="noopener noreferrer" class="ml-1 text-[11px] text-gink-subtle hover:text-gblue-dark hover:underline dark:hover:text-gblue-onDark">[PDF]</a></li>
+            <li><span class="font-mono text-gink-subtle">2018</span> · <a href="https://www.cis.fiu.edu/scis-2018-awards-ceremony/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">FIU Overall Outstanding Graduate Student Award ↗</a> <a href="https://kesyren.github.io/download/certificate/SCIS%202018%20Awards%20Ceremony%20-%20Knight%20Foun...%20of%20Computing%20and%20Information%20Sciences.pdf" target="_blank" rel="noopener noreferrer" class="ml-1 text-[11px] text-gink-subtle hover:text-gblue-night hover:underline night:hover:text-gblue-onnight">[PDF]</a></li>
             <li><span class="font-mono text-gink-subtle">2018–19</span> · FIU Dissertation Year Fellowship</li>
             <li><span class="font-mono text-gink-subtle">2018</span> · FIU GPSC &amp; SIAM Student Travel Awards</li>
-            <li><span class="font-mono text-gink-subtle">2017</span> · <a href="https://kesyren.github.io/download/certificate/IEEESCC_bestpaper_2017.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">IEEE SCC Best Student Paper Award (Certificate ↗)</a></li>
+            <li><span class="font-mono text-gink-subtle">2017</span> · <a href="https://kesyren.github.io/download/certificate/IEEESCC_bestpaper_2017.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">IEEE SCC Best Student Paper Award (Certificate ↗)</a></li>
             <li><span class="font-mono text-gink-subtle">2017</span> · SIGKDD &amp; FIU GPSC Student Travel Awards</li>
           </ul>
         </div>
@@ -926,27 +926,27 @@
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
           <div>
-            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-dark dark:text-gred-onDark">07 · Geo Telemetry</p>
-            <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Global Visitor Map</h2>
+            <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-night night:text-gred-onnight">07 · Geo Telemetry</p>
+            <h2 class="font-display text-2xl font-bold text-gink night:text-white">Global Visitor Map</h2>
             <p class="text-xs text-gink-subtle">Live MapMyVisitors widget · 1,226 visits · 56 regions (snapshot Dec 2026)</p>
           </div>
         </div>
         <div class="flex gap-2.5">
-          <div class="rounded-2xl bg-gblue-soft px-4 py-1.5 text-center dark:bg-gblue/20">
-            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">1,226</span>
-            <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Visits</span>
+          <div class="rounded-2xl bg-gblue-soft px-4 py-1.5 text-center night:bg-gblue/20">
+            <span class="block font-display text-base font-bold text-gblue-night night:text-gblue-onnight">1,226</span>
+            <span class="block text-[10px] font-medium text-gblue-night/80 night:text-[#BDC1C6]">Visits</span>
           </div>
-          <div class="rounded-2xl bg-ggreen-soft px-4 py-1.5 text-center dark:bg-ggreen/20">
-            <span class="block font-display text-base font-bold text-ggreen-dark dark:text-ggreen-onDark">56</span>
-            <span class="block text-[10px] font-medium text-ggreen-dark/80 dark:text-[#BDC1C6]">Regions</span>
+          <div class="rounded-2xl bg-ggreen-soft px-4 py-1.5 text-center night:bg-ggreen/20">
+            <span class="block font-display text-base font-bold text-ggreen-night night:text-ggreen-onnight">56</span>
+            <span class="block text-[10px] font-medium text-ggreen-night/80 night:text-[#BDC1C6]">Regions</span>
           </div>
         </div>
       </div>
 
       <div class="mt-5 grid gap-4 lg:grid-cols-12">
         <!-- LIVE MAPMYVISITORS MAP -->
-        <div class="g-card flex flex-col items-center justify-center rounded-2xl border border-gsurface-border bg-white p-5 lg:col-span-7 dark:border-gdark-border dark:bg-gdark-card">
-          <div id="mapmyvisitors-slot" class="flex min-h-[240px] w-full items-center justify-center overflow-hidden rounded-xl border border-gsurface-border/70 bg-gsurface-alt p-3 dark:border-gdark-border dark:bg-gdark">
+        <div class="g-card flex flex-col items-center justify-center rounded-2xl border border-gsurface-border bg-white p-5 lg:col-span-7 night:border-gnight-border night:bg-gnight-card">
+          <div id="mapmyvisitors-slot" class="flex min-h-[240px] w-full items-center justify-center overflow-hidden rounded-xl border border-gsurface-border/70 bg-gsurface-alt p-3 night:border-gnight-border night:bg-gnight">
             <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=4DjJbaK62AFbc_Jopal-8zG-dmpAjGRnNgcDK4QIYRY&cl=ffffff&w=a"></script>
           </div>
           <p class="mt-2.5 font-mono text-[10px] text-gink-subtle">
@@ -955,51 +955,51 @@
         </div>
 
         <!-- Top Regions Breakdown -->
-        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-5 lg:col-span-5 dark:border-gdark-border dark:bg-gdark-card">
+        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-5 lg:col-span-5 night:border-gnight-border night:bg-gnight-card">
           <div class="flex items-center justify-between gap-2">
-            <p class="flex items-center gap-1.5 text-xs font-semibold text-gblue-dark dark:text-gblue-onDark">
+            <p class="flex items-center gap-1.5 text-xs font-semibold text-gblue-night night:text-gblue-onnight">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>
               Top Visitor Regions
             </p>
-            <span class="rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[9px] text-gink-subtle dark:bg-gdark">Dec 2026</span>
+            <span class="rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[9px] text-gink-subtle night:bg-gnight">Dec 2026</span>
           </div>
 
           <div class="mt-4 space-y-2.5 text-xs">
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">United States</span><span class="font-mono text-[11px] text-gink-subtle">443 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gblue" style="width:100%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">United States</span><span class="font-mono text-[11px] text-gink-subtle">443 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-gblue" style="width:100%"></div></div>
             </div>
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Australia</span><span class="font-mono text-[11px] text-gink-subtle">71 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gblue" style="width:16%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">Australia</span><span class="font-mono text-[11px] text-gink-subtle">71 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-gblue" style="width:16%"></div></div>
             </div>
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Portugal</span><span class="font-mono text-[11px] text-gink-subtle">68 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gblue" style="width:15%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">Portugal</span><span class="font-mono text-[11px] text-gink-subtle">68 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-gblue" style="width:15%"></div></div>
             </div>
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Hong Kong</span><span class="font-mono text-[11px] text-gink-subtle">21 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-ggreen" style="width:5%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">Hong Kong</span><span class="font-mono text-[11px] text-gink-subtle">21 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-ggreen" style="width:5%"></div></div>
             </div>
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">United Kingdom</span><span class="font-mono text-[11px] text-gink-subtle">14 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-ggreen" style="width:3.5%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">United Kingdom</span><span class="font-mono text-[11px] text-gink-subtle">14 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-ggreen" style="width:3.5%"></div></div>
             </div>
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Singapore</span><span class="font-mono text-[11px] text-gink-subtle">12 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-ggreen" style="width:3%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">Singapore</span><span class="font-mono text-[11px] text-gink-subtle">12 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-ggreen" style="width:3%"></div></div>
             </div>
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Germany</span><span class="font-mono text-[11px] text-gink-subtle">11 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gred" style="width:2.8%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">Germany</span><span class="font-mono text-[11px] text-gink-subtle">11 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-gred" style="width:2.8%"></div></div>
             </div>
             <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">China</span><span class="font-mono text-[11px] text-gink-subtle">10 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gred" style="width:2.5%"></div></div>
+              <div class="mb-1 flex justify-between"><span class="font-medium text-gink night:text-white">China</span><span class="font-mono text-[11px] text-gink-subtle">10 visits</span></div>
+              <div class="h-2 w-full rounded-full bg-gsurface-hover night:bg-gnight"><div class="h-2 rounded-full bg-gred" style="width:2.5%"></div></div>
             </div>
           </div>
 
-          <p class="mt-4 border-t border-gsurface-border pt-3 text-[11px] leading-relaxed text-gink-subtle dark:border-gdark-border">
+          <p class="mt-4 border-t border-gsurface-border pt-3 text-[11px] leading-relaxed text-gink-subtle night:border-gnight-border">
             + 48 more regions incl. Philippines (6), Brazil (5), South Korea (5), India (4), Colombia (4), Canada (3), France (3), Taiwan (3), Russia (3), Venezuela (3) &amp; more.
           </p>
         </div>
@@ -1007,7 +1007,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="border-t border-gsurface-border pt-6 dark:border-gdark-border">
+    <footer class="border-t border-gsurface-border pt-6 night:border-gnight-border">
       <div class="flex flex-col items-center justify-between gap-2 text-xs text-gink-subtle sm:flex-row">
         <span class="flex items-center gap-2">
           <span class="flex gap-1">
@@ -1038,9 +1038,9 @@
 
   <!-- Interactive AI Robot Panel -->
   <aside id="ai-bot-panel" aria-label="QING-AI Interactive Research Bot"
-         class="fixed bottom-20 right-4 z-50 hidden w-[calc(100vw-2rem)] max-w-[385px] overflow-hidden rounded-3xl border border-gblue/35 bg-white/95 shadow-[0_20px_60px_-15px_rgba(66,133,244,0.35)] backdrop-blur-xl dark:border-gblue/45 dark:bg-[#171A21]/95 no-print">
+         class="fixed bottom-20 right-4 z-50 hidden w-[calc(100vw-2rem)] max-w-[385px] overflow-hidden rounded-3xl border border-gblue/35 bg-white/95 shadow-[0_20px_60px_-15px_rgba(66,133,244,0.35)] backdrop-blur-xl night:border-gblue/45 night:bg-[#171A21]/95 no-print">
     <!-- Bot Header -->
-    <div class="flex items-center justify-between gap-2 border-b border-gsurface-border bg-gradient-to-r from-[#0D1321] via-[#1A1320] to-[#0D1C1A] px-4 py-3 text-white dark:border-gdark-border">
+    <div class="flex items-center justify-between gap-2 border-b border-gsurface-border bg-gradient-to-r from-[#0D1321] via-[#1A1320] to-[#0D1C1A] px-4 py-3 text-white night:border-gnight-border">
       <div class="flex items-center gap-2.5">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gblue via-gred to-ggreen p-0.5">
           <img id="ai-bot-panel-avatar" alt="QING-AI Robot Owl"
@@ -1048,7 +1048,7 @@
         </span>
         <div>
           <p class="font-display text-xs font-bold tracking-tight">QING-AI · Research Bot</p>
-          <p class="flex items-center gap-1 font-mono text-[9.5px] text-ggreen-onDark">
+          <p class="flex items-center gap-1 font-mono text-[9.5px] text-ggreen-onnight">
             <span class="h-1.5 w-1.5 rounded-full bg-ggreen"></span>
             LOCAL NEURAL INDEX · INSTANT
           </p>
@@ -1060,22 +1060,22 @@
     </div>
 
     <!-- Quick Prompt Chips -->
-    <div class="flex flex-wrap gap-1.5 border-b border-gsurface-border/70 bg-gsurface-alt px-3.5 py-2.5 dark:border-gdark-border dark:bg-[#13161C]">
-      <button type="button" data-bot-q="Summarize Dr. Qing Wang's bio" class="rounded-full border border-gblue/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gblue-dark hover:bg-gblue-soft dark:border-gblue/30 dark:bg-gdark-card dark:text-gblue-onDark dark:hover:bg-gblue/20 transition">Bio Summary</button>
-      <button type="button" data-bot-q="Top papers" class="rounded-full border border-ggreen/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-ggreen-dark hover:bg-ggreen-soft dark:border-ggreen/30 dark:bg-gdark-card dark:text-ggreen-onDark dark:hover:bg-ggreen/20 transition">Top Papers</button>
-      <button type="button" data-bot-q="Patents and High Value Patents" class="rounded-full border border-gred/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gred-dark hover:bg-gred-soft dark:border-gred/30 dark:bg-gdark-card dark:text-gred-onDark dark:hover:bg-gred/20 transition">14 Patents</button>
-      <button type="button" data-bot-q="Talks and service" class="rounded-full border border-gblue/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gblue-dark hover:bg-gblue-soft dark:border-gblue/30 dark:bg-gdark-card dark:text-gblue-onDark dark:hover:bg-gblue/20 transition">Talks &amp; PC</button>
-      <button type="button" data-bot-q="Students and honors" class="rounded-full border border-ggreen/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-ggreen-dark hover:bg-ggreen-soft dark:border-ggreen/30 dark:bg-gdark-card dark:text-ggreen-onDark dark:hover:bg-ggreen/20 transition">Honors</button>
-      <button type="button" data-bot-q="Contact and links" class="rounded-full border border-gred/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gred-dark hover:bg-gred-soft dark:border-gred/30 dark:bg-gdark-card dark:text-gred-onDark dark:hover:bg-gred/20 transition">Contact</button>
+    <div class="flex flex-wrap gap-1.5 border-b border-gsurface-border/70 bg-gsurface-alt px-3.5 py-2.5 night:border-gnight-border night:bg-[#13161C]">
+      <button type="button" data-bot-q="Summarize Dr. Qing Wang's bio" class="rounded-full border border-gblue/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gblue-night hover:bg-gblue-soft night:border-gblue/30 night:bg-gnight-card night:text-gblue-onnight night:hover:bg-gblue/20 transition">Bio Summary</button>
+      <button type="button" data-bot-q="Top papers" class="rounded-full border border-ggreen/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-ggreen-night hover:bg-ggreen-soft night:border-ggreen/30 night:bg-gnight-card night:text-ggreen-onnight night:hover:bg-ggreen/20 transition">Top Papers</button>
+      <button type="button" data-bot-q="Patents and High Value Patents" class="rounded-full border border-gred/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gred-night hover:bg-gred-soft night:border-gred/30 night:bg-gnight-card night:text-gred-onnight night:hover:bg-gred/20 transition">14 Patents</button>
+      <button type="button" data-bot-q="Talks and service" class="rounded-full border border-gblue/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gblue-night hover:bg-gblue-soft night:border-gblue/30 night:bg-gnight-card night:text-gblue-onnight night:hover:bg-gblue/20 transition">Talks &amp; PC</button>
+      <button type="button" data-bot-q="Students and honors" class="rounded-full border border-ggreen/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-ggreen-night hover:bg-ggreen-soft night:border-ggreen/30 night:bg-gnight-card night:text-ggreen-onnight night:hover:bg-ggreen/20 transition">Honors</button>
+      <button type="button" data-bot-q="Contact and links" class="rounded-full border border-gred/25 bg-white px-2.5 py-1 text-[10.5px] font-medium text-gred-night hover:bg-gred-soft night:border-gred/30 night:bg-gnight-card night:text-gred-onnight night:hover:bg-gred/20 transition">Contact</button>
     </div>
 
     <!-- Chat Log -->
     <div id="ai-bot-messages" class="max-h-72 space-y-2.5 overflow-y-auto px-4 py-3 text-xs leading-relaxed"></div>
 
     <!-- Input Form -->
-    <form id="ai-bot-form" class="flex items-center gap-2 border-t border-gsurface-border bg-gsurface-alt px-3 py-2.5 dark:border-gdark-border dark:bg-[#13161C]">
+    <form id="ai-bot-form" class="flex items-center gap-2 border-t border-gsurface-border bg-gsurface-alt px-3 py-2.5 night:border-gnight-border night:bg-[#13161C]">
       <input id="ai-bot-input" type="text" autocomplete="off" placeholder="Ask about bandits, causal AI, patents, LLNL..."
-             class="w-full rounded-full border border-gsurface-border bg-white px-3.5 py-1.5 text-xs text-gink placeholder-gink-subtle focus:border-gblue focus:outline-none dark:border-gdark-border dark:bg-gdark-card dark:text-white dark:placeholder-[#9AA0A6]" />
+             class="w-full rounded-full border border-gsurface-border bg-white px-3.5 py-1.5 text-xs text-gink placeholder-gink-subtle focus:border-gblue focus:outline-none night:border-gnight-border night:bg-gnight-card night:text-white night:placeholder-[#9AA0A6]" />
       <button type="submit" aria-label="Send message"
               class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-gblue to-gred text-white shadow-sm hover:opacity-95 transition">
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -1084,11 +1084,11 @@
   </aside>
 
   <!-- Toast -->
-  <div id="toast" class="pointer-events-none fixed bottom-20 right-6 z-50 translate-y-4 rounded-full bg-gink px-5 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200 dark:bg-gblue-onDark dark:text-gdark no-print"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-20 right-6 z-50 translate-y-4 rounded-full bg-gink px-5 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200 night:bg-gblue-onnight night:text-gnight no-print"></div>
 
   <script>
     const SITE = 'https://kesyren.github.io/';
-    const lnk = (text, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">${text}</a>`;
+    const lnk = (text, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-night hover:underline night:text-gblue-onnight">${text}</a>`;
 
     const NEWS = [
       {
@@ -1420,12 +1420,12 @@
     ];
 
     const LINK_CHIP_CLASSES = {
-      pdf: 'bg-ggreen-soft text-ggreen-dark hover:bg-ggreen hover:text-white dark:bg-ggreen/20 dark:text-ggreen-onDark dark:hover:bg-ggreen dark:hover:text-white',
-      slides: 'bg-gblue-soft text-gblue-dark hover:bg-gblue hover:text-white dark:bg-gblue/20 dark:text-gblue-onDark dark:hover:bg-gblue dark:hover:text-white',
-      code: 'border border-gsurface-border bg-gsurface-alt text-gink hover:border-gink dark:border-gdark-border dark:bg-gdark dark:text-[#E8EAED] dark:hover:border-[#9AA0A6]',
-      video: 'bg-gred-soft text-gred-dark hover:bg-gred hover:text-white dark:bg-gred/20 dark:text-gred-onDark dark:hover:bg-gred dark:hover:text-white',
-      award: 'bg-gred-soft text-gred-dark hover:bg-gred hover:text-white dark:bg-gred/20 dark:text-gred-onDark dark:hover:bg-gred dark:hover:text-white',
-      ext: 'border border-gsurface-border bg-white text-gink-muted hover:border-gblue hover:text-gblue-dark dark:border-gdark-border dark:bg-gdark dark:text-[#BDC1C6] dark:hover:border-gblue-onDark dark:hover:text-gblue-onDark',
+      pdf: 'bg-ggreen-soft text-ggreen-night hover:bg-ggreen hover:text-white night:bg-ggreen/20 night:text-ggreen-onnight night:hover:bg-ggreen night:hover:text-white',
+      slides: 'bg-gblue-soft text-gblue-night hover:bg-gblue hover:text-white night:bg-gblue/20 night:text-gblue-onnight night:hover:bg-gblue night:hover:text-white',
+      code: 'border border-gsurface-border bg-gsurface-alt text-gink hover:border-gink night:border-gnight-border night:bg-gnight night:text-[#E8EAED] night:hover:border-[#9AA0A6]',
+      video: 'bg-gred-soft text-gred-night hover:bg-gred hover:text-white night:bg-gred/20 night:text-gred-onnight night:hover:bg-gred night:hover:text-white',
+      award: 'bg-gred-soft text-gred-night hover:bg-gred hover:text-white night:bg-gred/20 night:text-gred-onnight night:hover:bg-gred night:hover:text-white',
+      ext: 'border border-gsurface-border bg-white text-gink-muted hover:border-gblue hover:text-gblue-night night:border-gnight-border night:bg-gnight night:text-[#BDC1C6] night:hover:border-gblue-onnight night:hover:text-gblue-onnight',
     };
 
     const LINK_ICONS = {
@@ -1448,17 +1448,17 @@
       blue: 'bg-gblue text-white',
       green: 'bg-ggreen text-white',
       red: 'bg-gred text-white',
-      slate: 'bg-gsurface-hover text-gink-muted dark:bg-gdark dark:text-[#BDC1C6]',
+      slate: 'bg-gsurface-hover text-gink-muted night:bg-gnight night:text-[#BDC1C6]',
     };
 
     const TAG_CLASSES = {
-      Paper: 'bg-ggreen-soft text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark',
-      Talk: 'bg-gblue-soft text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark',
+      Paper: 'bg-ggreen-soft text-ggreen-night night:bg-ggreen/20 night:text-ggreen-onnight',
+      Talk: 'bg-gblue-soft text-gblue-night night:bg-gblue/20 night:text-gblue-onnight',
       Honor: 'bg-ggreen text-white',
-      Patent: 'bg-gred-soft text-gred-dark dark:bg-gred/20 dark:text-gred-onDark',
+      Patent: 'bg-gred-soft text-gred-night night:bg-gred/20 night:text-gred-onnight',
       Role: 'bg-gblue text-white',
       Impact: 'bg-gred text-white',
-      Service: 'bg-gsurface-hover text-gink-muted dark:bg-gdark dark:text-[#BDC1C6]',
+      Service: 'bg-gsurface-hover text-gink-muted night:bg-gnight night:text-[#BDC1C6]',
     };
 
     function showToast(msg) {
@@ -1477,27 +1477,27 @@
       accentBtns.forEach(b => {
         const active = b.dataset.accentBtn === acc;
         b.className = active
-          ? 'accent-opt inline-flex items-center gap-1 rounded-full bg-gsurface-hover px-2.5 py-1 text-[11px] font-semibold text-gink ring-1 ring-gsurface-border dark:bg-gdark-card dark:text-white dark:ring-gdark-border transition'
-          : 'accent-opt inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition';
+          ? 'accent-opt inline-flex items-center gap-1 rounded-full bg-gsurface-hover px-2.5 py-1 text-[11px] font-semibold text-gink ring-1 ring-gsurface-border night:bg-gnight-card night:text-white night:ring-gnight-border transition'
+          : 'accent-opt inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-gink-muted hover:text-gink night:text-[#BDC1C6] night:hover:text-white transition';
       });
     }
     accentBtns.forEach(btn => btn.addEventListener('click', () => applyAccent(btn.dataset.accentBtn)));
     applyAccent(document.documentElement.getAttribute('data-accent') || 'multi');
 
-    // ---- Dark Mode Switch + Nav Button ----
-    const darkSwitch = document.getElementById('dark-switch');
+    // ---- night Mode Switch + Nav Button ----
+    const nightSwitch = document.getElementById('night-switch');
     const navThemeBtn = document.getElementById('theme-toggle-nav');
-    function syncDarkUI() {
-      darkSwitch.setAttribute('aria-checked', String(document.documentElement.classList.contains('dark')));
+    function syncnightUI() {
+      nightSwitch.setAttribute('aria-checked', String(document.documentElement.classList.contains('night')));
     }
-    function toggleDark() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme-qing-mc', isDark ? 'dark' : 'light');
-      syncDarkUI();
+    function togglenight() {
+      const isnight = document.documentElement.classList.toggle('night');
+      localStorage.setItem('theme-qing-mc', isnight ? 'night' : 'light');
+      syncnightUI();
     }
-    darkSwitch.addEventListener('click', toggleDark);
-    navThemeBtn.addEventListener('click', toggleDark);
-    syncDarkUI();
+    nightSwitch.addEventListener('click', togglenight);
+    navThemeBtn.addEventListener('click', togglenight);
+    syncnightUI();
 
     // ---- Neural Signal Canvas Switch ----
     const signalSwitch = document.getElementById('signal-switch');
@@ -1530,11 +1530,11 @@
             <span class="font-mono text-[11px] text-gink-subtle">${n.date}</span>
             <span class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${TAG_CLASSES[n.tag]}">${n.tag}</span>
           </div>
-          <p class="text-[13px] leading-relaxed text-gink dark:text-[#E8EAED]">${n.html}${chips}</p>
+          <p class="text-[13px] leading-relaxed text-gink night:text-[#E8EAED]">${n.html}${chips}</p>
         </div>`;
       }).join('');
-      newsRecentBtn.className = !showAllNews ? 'rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition';
-      newsAllBtn.className = showAllNews ? 'rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition';
+      newsRecentBtn.className = !showAllNews ? 'rounded-full bg-gred-night px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink night:text-[#BDC1C6] night:hover:text-white transition';
+      newsAllBtn.className = showAllNews ? 'rounded-full bg-gred-night px-3.5 py-1 text-xs font-medium text-white transition' : 'rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink night:text-[#BDC1C6] night:hover:text-white transition';
     }
     newsRecentBtn.addEventListener('click', () => { showAllNews = false; renderNews(); });
     newsAllBtn.addEventListener('click', () => { showAllNews = true; renderNews(); });
@@ -1564,18 +1564,18 @@
       });
       pubCountEl.textContent = filtered.length;
       if (!filtered.length) {
-        pubListEl.innerHTML = `<div class="rounded-2xl border border-gsurface-border bg-gsurface-alt p-8 text-center text-xs text-gink-muted dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6]">No publications matched "${q}".</div>`;
+        pubListEl.innerHTML = `<div class="rounded-2xl border border-gsurface-border bg-gsurface-alt p-8 text-center text-xs text-gink-muted night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6]">No publications matched "${q}".</div>`;
         return;
       }
 
       if (compactMode) {
-        pubListEl.className = 'mt-5 divide-y divide-gsurface-border/70 rounded-2xl border border-gsurface-border bg-white dark:divide-gdark-border dark:border-gdark-border dark:bg-gdark-card';
+        pubListEl.className = 'mt-5 divide-y divide-gsurface-border/70 rounded-2xl border border-gsurface-border bg-white night:divide-gnight-border night:border-gnight-border night:bg-gnight-card';
         pubListEl.innerHTML = filtered.map(p => {
           const cite = `${p.authors}. "${p.title}." ${p.venue}`.replace(/"/g, '&quot;');
           const primaryUrl = p.titleUrl || (p.links && p.links[0]?.url);
           const titleHtml = primaryUrl
-            ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" class="truncate text-xs font-medium text-gblue-dark hover:underline dark:text-gblue-onDark" title="${p.title}">${p.title}</a>`
-            : `<span class="truncate text-xs font-medium text-gink dark:text-white" title="${p.title}">${p.title}</span>`;
+            ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" class="truncate text-xs font-medium text-gblue-night hover:underline night:text-gblue-onnight" title="${p.title}">${p.title}</a>`
+            : `<span class="truncate text-xs font-medium text-gink night:text-white" title="${p.title}">${p.title}</span>`;
           const chips = (p.links || []).map(l => renderLinkChip(l, true)).join('');
           return `
             <div class="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
@@ -1585,7 +1585,7 @@
               </div>
               <div class="flex shrink-0 flex-wrap items-center gap-1.5 no-print">
                 ${chips}
-                <button type="button" data-cite="${cite}" class="copy-cite ml-1 shrink-0 text-left text-[11px] font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">Cite</button>
+                <button type="button" data-cite="${cite}" class="copy-cite ml-1 shrink-0 text-left text-[11px] font-medium text-gblue-night hover:underline night:text-gblue-onnight">Cite</button>
               </div>
             </div>`;
         }).join('');
@@ -1593,8 +1593,8 @@
         pubListEl.className = 'mt-5 grid gap-3';
         pubListEl.innerHTML = filtered.map(p => {
           const cite = `${p.authors}. "${p.title}." ${p.venue}`.replace(/"/g, '&quot;');
-          const noteTag = p.note ? `<span class="rounded-full bg-gred-soft px-2.5 py-0.5 text-[10px] font-semibold text-gred-dark dark:bg-gred/20 dark:text-gred-onDark">${p.note}</span>` : '';
-          const authors = p.authors.replace(/Qing Wang/g, '<strong class="font-medium text-gink underline decoration-gblue decoration-2 underline-offset-2 dark:text-white">Qing Wang</strong>');
+          const noteTag = p.note ? `<span class="rounded-full bg-gred-soft px-2.5 py-0.5 text-[10px] font-semibold text-gred-night night:bg-gred/20 night:text-gred-onnight">${p.note}</span>` : '';
+          const authors = p.authors.replace(/Qing Wang/g, '<strong class="font-medium text-gink underline decoration-gblue decoration-2 underline-offset-2 night:text-white">Qing Wang</strong>');
           const primaryUrl = p.titleUrl || (p.links && p.links[0]?.url);
           const titleHtml = primaryUrl
             ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" class="hover:underline">${p.title}</a>`
@@ -1606,17 +1606,17 @@
             ? `<div class="mt-3 flex flex-wrap items-center gap-1.5 no-print">${p.links.map(l => renderLinkChip(l, false)).join('')}</div>`
             : '';
           return `
-            <article class="g-card rounded-2xl border border-gsurface-border bg-white p-5 dark:border-gdark-border dark:bg-gdark-card">
+            <article class="g-card rounded-2xl border border-gsurface-border bg-white p-5 night:border-gnight-border night:bg-gnight-card">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${BADGE_CLASSES[p.style]}">${p.badge} · ${p.year}</span>
                   ${noteTag}
                 </div>
-                <button type="button" data-cite="${cite}" class="copy-cite rounded-full px-2.5 py-1 text-[11px] font-medium text-gblue-dark hover:bg-gblue-soft dark:text-gblue-onDark dark:hover:bg-gblue/15 no-print transition">Copy citation</button>
+                <button type="button" data-cite="${cite}" class="copy-cite rounded-full px-2.5 py-1 text-[11px] font-medium text-gblue-night hover:bg-gblue-soft night:text-gblue-onnight night:hover:bg-gblue/15 no-print transition">Copy citation</button>
               </div>
-              <h3 class="mt-2.5 font-display text-[15px] font-semibold leading-snug text-gblue-dark dark:text-gblue-onDark">${titleHtml}</h3>
-              <p class="mt-1 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">${authors}</p>
-              <p class="mt-1 text-[11px] text-ggreen-dark dark:text-ggreen-onDark">${venueHtml}</p>
+              <h3 class="mt-2.5 font-display text-[15px] font-semibold leading-snug text-gblue-night night:text-gblue-onnight">${titleHtml}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-gink-muted night:text-[#BDC1C6]">${authors}</p>
+              <p class="mt-1 text-[11px] text-ggreen-night night:text-ggreen-onnight">${venueHtml}</p>
               ${linkRow}
             </article>`;
         }).join('');
@@ -1631,23 +1631,23 @@
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
         document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition';
+          b.className = 'filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover night:border-gnight-border night:bg-gnight-card night:text-[#BDC1C6] night:hover:bg-gnight-hover transition';
         });
-        btn.className = 'filter-btn rounded-full bg-ggreen-dark px-4 py-1.5 text-xs font-medium text-white shadow-sm transition';
+        btn.className = 'filter-btn rounded-full bg-ggreen-night px-4 py-1.5 text-xs font-medium text-white shadow-sm transition';
         renderPubs();
       });
     });
 
     viewCardsBtn.addEventListener('click', () => {
       compactMode = false;
-      viewCardsBtn.className = 'rounded-full bg-white px-3 py-1 text-[11px] font-medium text-gink shadow-sm dark:bg-gdark dark:text-white transition';
-      viewCompactBtn.className = 'rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition';
+      viewCardsBtn.className = 'rounded-full bg-white px-3 py-1 text-[11px] font-medium text-gink shadow-sm night:bg-gnight night:text-white transition';
+      viewCompactBtn.className = 'rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition';
       renderPubs();
     });
     viewCompactBtn.addEventListener('click', () => {
       compactMode = true;
-      viewCompactBtn.className = 'rounded-full bg-white px-3 py-1 text-[11px] font-medium text-gink shadow-sm dark:bg-gdark dark:text-white transition';
-      viewCardsBtn.className = 'rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted dark:text-[#BDC1C6] transition';
+      viewCompactBtn.className = 'rounded-full bg-white px-3 py-1 text-[11px] font-medium text-gink shadow-sm night:bg-gnight night:text-white transition';
+      viewCardsBtn.className = 'rounded-full px-3 py-1 text-[11px] font-medium text-gink-muted night:text-[#BDC1C6] transition';
       renderPubs();
     });
 
@@ -1662,19 +1662,19 @@
       const list = hvpOnly ? PATENTS.filter(p => p.hvp) : PATENTS;
       patentListEl.innerHTML = list.map((p, i) => {
         const titleHtml = p.url
-          ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-dark hover:underline dark:hover:text-gblue-onDark transition">${p.title}</a>`
+          ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-night hover:underline night:hover:text-gblue-onnight transition">${p.title}</a>`
           : p.title;
         const linkFooter = p.url
-          ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1 font-mono text-[10px] font-medium text-gblue-dark hover:underline dark:text-gblue-onDark no-print">${p.id} · Google Patents ↗</a>`
+          ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1 font-mono text-[10px] font-medium text-gblue-night hover:underline night:text-gblue-onnight no-print">${p.id} · Google Patents ↗</a>`
           : `<span class="mt-2.5 inline-block font-mono text-[10px] text-gink-subtle">Patent Filed</span>`;
         return `
-        <div class="g-card flex flex-col justify-between rounded-2xl border p-4 ${p.hvp ? 'border-gred/45 bg-gred-soft/55 dark:border-gred-onDark/40 dark:bg-gred/15' : 'border-gsurface-border bg-white dark:border-gdark-border dark:bg-gdark-card'}">
+        <div class="g-card flex flex-col justify-between rounded-2xl border p-4 ${p.hvp ? 'border-gred/45 bg-gred-soft/55 night:border-gred-onnight/40 night:bg-gred/15' : 'border-gsurface-border bg-white night:border-gnight-border night:bg-gnight-card'}">
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[11px] text-gink-subtle">#${String(i + 1).padStart(2, '0')} · ${p.year}</span>
               ${p.hvp ? '<span class="rounded-full bg-gred px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white">High Value</span>' : ''}
             </div>
-            <p class="mt-2 text-xs font-medium leading-relaxed text-gink dark:text-white">${titleHtml}</p>
+            <p class="mt-2 text-xs font-medium leading-relaxed text-gink night:text-white">${titleHtml}</p>
           </div>
           ${linkFooter}
         </div>`;
@@ -1768,9 +1768,9 @@
         if (signalOn) {
           ctx.clearRect(0, 0, w, h);
           const pal = getPalette();
-          const dark = document.documentElement.classList.contains('dark');
-          const dotAlpha = dark ? 0.55 : 0.45;
-          const edgeAlpha = dark ? 0.16 : 0.11;
+          const night = document.documentElement.classList.contains('night');
+          const dotAlpha = night ? 0.55 : 0.45;
+          const edgeAlpha = night ? 0.16 : 0.11;
 
           for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
@@ -1835,7 +1835,7 @@
         const bubble = document.createElement('div');
         bubble.className = role === 'user'
           ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-gblue to-gred px-3.5 py-2 text-white shadow-sm'
-          : 'max-w-[92%] rounded-2xl rounded-bl-sm border border-gsurface-border bg-gsurface-alt px-3.5 py-2.5 text-gink dark:border-gdark-border dark:bg-gdark-card dark:text-[#E8EAED]';
+          : 'max-w-[92%] rounded-2xl rounded-bl-sm border border-gsurface-border bg-gsurface-alt px-3.5 py-2.5 text-gink night:border-gnight-border night:bg-gnight-card night:text-[#E8EAED]';
 
         const p = document.createElement('p');
         p.className = 'whitespace-pre-line';
@@ -1849,7 +1849,7 @@
             const a = document.createElement('a');
             a.href = url;
             if (url.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-            a.className = 'inline-flex items-center gap-1 rounded-full border border-gblue/25 bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-gblue-dark hover:underline dark:border-gblue/35 dark:bg-[#0D1321] dark:text-gblue-onDark';
+            a.className = 'inline-flex items-center gap-1 rounded-full border border-gblue/25 bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-gblue-night hover:underline night:border-gblue/35 night:bg-[#0D1321] night:text-gblue-onnight';
             a.textContent = label;
             row.appendChild(a);
           });
