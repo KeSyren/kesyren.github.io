@@ -1,0 +1,35 @@
+name: Validate research catalog
+
+on:
+  pull_request:
+    paths:
+      - "data/research.yaml"
+      - "data/research.json"
+      - "index.html"
+      - "scripts/build_research.py"
+      - "requirements-research.txt"
+      - ".github/workflows/validate-research.yml"
+  push:
+    branches: [dev]
+    paths:
+      - "data/research.yaml"
+      - "data/research.json"
+      - "index.html"
+      - "scripts/build_research.py"
+      - "requirements-research.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install -r requirements-research.txt
+      - name: Validate YAML and generated JSON
+        run: python scripts/build_research.py --check
