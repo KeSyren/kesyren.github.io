@@ -1,0 +1,13 @@
+# Canonical research catalog
+schema_version: 1
+research_areas:
+  - id: bandits_rl
+    label: Bandits & RL
+  - id: causal_ai
+    label: Causal AI
+  - id: genai
+    label: GenAI
+  - id: aiops
+    label: AIOps
+publications: []
+patents: []
