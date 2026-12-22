@@ -439,11 +439,11 @@
             <p class="mt-2 text-xs leading-relaxed text-gink-muted dark:text-[#BDC1C6]">
               Dedicated to fostering the next generation of <strong class="font-medium text-gink dark:text-white">women AI scientists</strong>.
             </p>
-            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium">
-              <span class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark">Bandits &amp; RL</span>
-              <span class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark">Causal AI</span>
-              <span class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark">GenAI</span>
-              <span class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark">AIOps</span>
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium" aria-label="Research focus filters">
+              <button type="button" data-research-focus="bandits" aria-pressed="false" title="Show related bandit and reinforcement learning papers and patents" class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-dark hover:ring-2 hover:ring-gblue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gblue dark:bg-gblue/20 dark:text-gblue-onDark transition">Bandits &amp; RL</button>
+              <button type="button" data-research-focus="causal" aria-pressed="false" title="Show related causal AI papers and patents" class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-dark hover:ring-2 hover:ring-ggreen/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ggreen dark:bg-ggreen/20 dark:text-ggreen-onDark transition">Causal AI</button>
+              <button type="button" data-research-focus="genai" aria-pressed="false" title="Show related generative AI papers and patents" class="rounded-full bg-gblue-soft px-2.5 py-0.5 text-gblue-dark hover:ring-2 hover:ring-gblue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gblue dark:bg-gblue/20 dark:text-gblue-onDark transition">GenAI</button>
+              <button type="button" data-research-focus="aiops" aria-pressed="false" title="Show related AIOps papers and patents" class="rounded-full bg-ggreen-soft px-2.5 py-0.5 text-ggreen-dark hover:ring-2 hover:ring-ggreen/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ggreen dark:bg-ggreen/20 dark:text-ggreen-onDark transition">AIOps</button>
             </div>
           </div>
         </div>
@@ -1418,6 +1418,30 @@
       { year: 2022, id: 'US11223642B2', url: 'https://patents.google.com/patent/US11223642B2/en', title: 'Assessing Technical Risk in Information Technology Service Management Using Visual Pattern Recognition', hvp: false },
     ];
 
+    // Topic mappings keep Mission & Focus connected to both research outputs.
+    const RESEARCH_FOCUS = {
+      bandits: {
+        label: 'Bandits & RL',
+        papers: /bandit|collaborative filtering|aistar|online it automation recommendation/i,
+        patents: /anomaly detection using event sequence prediction|computing system event error corrective action recommendation/i,
+      },
+      causal: {
+        label: 'Causal AI',
+        papers: /causal|granger|fault injection|golden signals|temporal dependency|grace:/i,
+        patents: /learning causal relationships|fault localization|application topology discovery|cross-environment event correlation|linking operational events/i,
+      },
+      genai: {
+        label: 'GenAI',
+        papers: /generating cause and effect|logical representations|deep learning to combination models/i,
+        patents: /automatic circuit topology generation|anomaly detection using event sequence prediction/i,
+      },
+      aiops: {
+        label: 'AIOps',
+        papers: /aiops|cloud|ticket|service automation|fault localization|knowledge base for cognitive it|system for ticket|temporal dependency/i,
+        patents: /anomaly detection|fault localization|shiftleft topology|synthetic system fault|computing system event error|linking operational events|application topology|cross-environment event correlation|technical risk|automatic mapping of records/i,
+      },
+    };
+
     const LINK_CHIP_CLASSES = {
       pdf: 'bg-ggreen-soft text-ggreen-dark hover:bg-ggreen hover:text-white dark:bg-ggreen/20 dark:text-ggreen-onDark dark:hover:bg-ggreen dark:hover:text-white',
       slides: 'bg-gblue-soft text-gblue-dark hover:bg-gblue hover:text-white dark:bg-gblue/20 dark:text-gblue-onDark dark:hover:bg-gblue dark:hover:text-white',
@@ -1546,6 +1570,7 @@
     const viewCardsBtn = document.getElementById('view-cards-btn');
     const viewCompactBtn = document.getElementById('view-compact-btn');
     let activeFilter = 'selected';
+    let activeFocus = null;
     let compactMode = false;
 
     document.querySelector('[data-filter="selected"]').textContent = `Selected (${PUBLICATIONS.filter(p => p.selected).length})`;
@@ -1558,8 +1583,10 @@
       const q = searchEl.value.trim().toLowerCase();
       const filtered = PUBLICATIONS.filter(p => {
         const matchTab = (activeFilter === 'selected' && p.selected) || (activeFilter === 'all' && p.type !== 'thesis') || activeFilter === p.type;
-        const matchQ = !q || `${p.title} ${p.authors} ${p.venue} ${p.badge} ${p.year} ${p.note || ''}`.toLowerCase().includes(q);
-        return q ? matchQ : matchTab;
+        const searchable = `${p.title} ${p.authors} ${p.venue} ${p.badge} ${p.year} ${p.note || ''}`.toLowerCase();
+        const matchQ = !q || searchable.includes(q);
+        const matchFocus = !activeFocus || RESEARCH_FOCUS[activeFocus].papers.test(searchable);
+        return matchFocus && matchQ && (q || activeFocus ? true : matchTab);
       });
       pubCountEl.textContent = filtered.length;
       if (!filtered.length) {
@@ -1626,14 +1653,46 @@
       });
     }
 
+    function updateFilterButtonStyles() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === activeFilter
+          ? 'filter-btn rounded-full bg-ggreen-dark px-4 py-1.5 text-xs font-medium text-white shadow-sm transition'
+          : 'filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition';
+      });
+    }
+
+    function updateResearchFocusButtons() {
+      document.querySelectorAll('[data-research-focus]').forEach(btn => {
+        const selected = btn.dataset.researchFocus === activeFocus;
+        btn.setAttribute('aria-pressed', String(selected));
+        btn.classList.toggle('ring-2', selected);
+        btn.classList.toggle('ring-offset-2', selected);
+        btn.classList.toggle('ring-gblue', selected && (activeFocus === 'bandits' || activeFocus === 'genai'));
+        btn.classList.toggle('ring-ggreen', selected && (activeFocus === 'causal' || activeFocus === 'aiops'));
+      });
+    }
+
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn rounded-full border border-gsurface-border bg-white px-4 py-1.5 text-xs font-medium text-gink-muted hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark-card dark:text-[#BDC1C6] dark:hover:bg-gdark-hover transition';
-        });
-        btn.className = 'filter-btn rounded-full bg-ggreen-dark px-4 py-1.5 text-xs font-medium text-white shadow-sm transition';
+        activeFocus = null;
+        updateFilterButtonStyles();
+        updateResearchFocusButtons();
         renderPubs();
+        renderPatents();
+      });
+    });
+
+    document.querySelectorAll('[data-research-focus]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFocus = activeFocus === btn.dataset.researchFocus ? null : btn.dataset.researchFocus;
+        activeFilter = 'all';
+        searchEl.value = '';
+        updateFilterButtonStyles();
+        updateResearchFocusButtons();
+        renderPubs();
+        renderPatents();
+        document.getElementById('publications').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
@@ -1658,7 +1717,14 @@
     const hvpSwitch = document.getElementById('hvp-switch');
     let hvpOnly = false;
     function renderPatents() {
-      const list = hvpOnly ? PATENTS.filter(p => p.hvp) : PATENTS;
+      const list = PATENTS.filter(p =>
+        (!hvpOnly || p.hvp) &&
+        (!activeFocus || RESEARCH_FOCUS[activeFocus].patents.test(p.title))
+      );
+      const patentHeading = document.querySelector('#patents .text-xs.text-gink-subtle');
+      if (patentHeading) patentHeading.textContent = activeFocus
+        ? list.length + ' related patents · ' + RESEARCH_FOCUS[activeFocus].label
+        : '14 patents · 3 High Value Patents';
       patentListEl.innerHTML = list.map((p, i) => {
         const titleHtml = p.url
           ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="hover:text-gblue-dark hover:underline dark:hover:text-gblue-onDark transition">${p.title}</a>`
