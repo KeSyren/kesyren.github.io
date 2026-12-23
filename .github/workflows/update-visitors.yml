@@ -29,19 +29,19 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Extract public MapMyVisitors analytics
+      - name: Fetch and validate visitor statistics
         env:
-          MAPMYVISITORS_PAGE_URL: https://mapmyvisitors.com/web/1c4x2
+          MAPMYVISITORS_STATS_URL: ${{ secrets.MAPMYVISITORS_STATS_URL }}
         run: python scripts/update_visitors.py
 
-      - name: Commit changed visitor data to dev
+      - name: Commit changed visitor statistics to dev
         run: |
-          if git diff --quiet -- data/visitors.yml data/visitors.json; then
+          if git diff --quiet -- data/visitors.yml; then
             echo "No visitor-statistics changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/visitors.yml data/visitors.json
-          git commit -m "chore: sync MapMyVisitors analytics"
+          git add data/visitors.yml
+          git commit -m "chore: sync visitor statistics"
           git push origin HEAD:dev
