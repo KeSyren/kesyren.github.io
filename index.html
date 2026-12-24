@@ -927,16 +927,16 @@
           <div>
             <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-dark dark:text-gred-onDark">07 · Geo Telemetry</p>
             <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Global Visitor Map</h2>
-            <p class="text-xs text-gink-subtle">Live MapMyVisitors widget · 1,226 visits · 56 regions (snapshot Dec 2026)</p>
+            <p class="text-xs text-gink-subtle">Live MapMyVisitors widget · <span id="visitor-summary-visits">--</span> visits · <span id="visitor-summary-regions">--</span> regions (snapshot <span id="visitor-updated">--</span>)</p>
           </div>
         </div>
         <div class="flex gap-2.5">
           <div class="rounded-2xl bg-gblue-soft px-4 py-1.5 text-center dark:bg-gblue/20">
-            <span class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">1,226</span>
+            <span id="visitor-visits" class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">--</span>
             <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Visits</span>
           </div>
           <div class="rounded-2xl bg-ggreen-soft px-4 py-1.5 text-center dark:bg-ggreen/20">
-            <span class="block font-display text-base font-bold text-ggreen-dark dark:text-ggreen-onDark">56</span>
+            <span id="visitor-regions" class="block font-display text-base font-bold text-ggreen-dark dark:text-ggreen-onDark">--</span>
             <span class="block text-[10px] font-medium text-ggreen-dark/80 dark:text-[#BDC1C6]">Regions</span>
           </div>
         </div>
@@ -1802,5 +1802,44 @@
     })();
   </script>
   <script src="./scripts/festival-avatar.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+  <script>
+    (async function loadVisitorStats() {
+      const visits = document.getElementById('visitor-visits');
+      const regions = document.getElementById('visitor-regions');
+      const summaryVisits = document.getElementById('visitor-summary-visits');
+      const summaryRegions = document.getElementById('visitor-summary-regions');
+      const updated = document.getElementById('visitor-updated');
+      if (!visits || !regions || !summaryVisits || !summaryRegions || !updated) return;
+
+      try {
+        const response = await fetch('./data/visitors.yml', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Visitor statistics are not available');
+        const stats = jsyaml.load(await response.text());
+
+        if (Number.isFinite(Number(stats.visits))) {
+          const value = Number(stats.visits).toLocaleString('en-US');
+          visits.textContent = value;
+          summaryVisits.textContent = value;
+        }
+        if (Number.isFinite(Number(stats.regions))) {
+          const value = Number(stats.regions).toLocaleString('en-US');
+          regions.textContent = value;
+          summaryRegions.textContent = value;
+        }
+
+        const date = new Date(stats.last_updated);
+        if (!Number.isNaN(date.getTime())) {
+          updated.textContent = date.toLocaleDateString('en-US', {
+            month: 'short',
+            year: 'numeric',
+            timeZone: 'UTC'
+          }).replace(' ', ', ');
+        }
+      } catch (error) {
+        console.warn('Unable to load visitor statistics:', error);
+      }
+    })();
+  </script>
 </body>
 </html>
