@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/research.yaml and generate the website JSON catalog."""
+"""Validate data/research.yml and generate the website JSON catalog."""
 from __future__ import annotations
 import argparse
 import json
@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data" / "research.yaml"
+SOURCE = ROOT / "data" / "research.yml"
 OUTPUT = ROOT / "data" / "research.json"
 AREAS = {"bandits_rl", "causal_ai", "genai", "aiops"}
 
@@ -19,7 +19,7 @@ def fail(message: str) -> None:
 
 def validate(data: dict) -> None:
     if not isinstance(data, dict) or data.get("schema_version") != 1:
-        fail("research.yaml must define schema_version: 1")
+        fail("research.yml must define schema_version: 1")
     areas = data.get("research_areas")
     if not isinstance(areas, list) or {item.get("id") for item in areas} != AREAS:
         fail("research_areas must define bandits_rl, causal_ai, genai, and aiops")
