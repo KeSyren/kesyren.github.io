@@ -2,7 +2,7 @@ name: Sync Google Scholar profile
 
 on:
   # Scheduled workflows run from the repository default branch.
-  # After this workflow is merged to main, it checks out and updates dev.
+  # After this workflow is merged to main, it checks out and updates main.
   schedule:
     - cron: "17 1 * * *"
   workflow_dispatch:
@@ -18,10 +18,10 @@ jobs:
   update-scholar:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out dev
+      - name: Check out main
         uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: main
           persist-credentials: true
 
       - name: Set up Python
@@ -38,7 +38,7 @@ jobs:
           GOOGLE_SCHOLAR_USER_ID: VHZ3VFsAAAAJ
         run: python scripts/update_scholar.py
 
-      - name: Commit changed Scholar data to dev
+      - name: Commit changed Scholar data to main
         run: |
           if git diff --quiet -- data/scholar.json; then
             echo "No Google Scholar changes."
@@ -48,4 +48,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/scholar.json
           git commit -m "chore: sync Google Scholar publications and patents"
-          git push origin HEAD:dev
+          git push origin HEAD:main

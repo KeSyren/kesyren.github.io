@@ -2,9 +2,9 @@ name: Sync visitor statistics
 
 on:
   # Scheduled workflows run from the default branch. This workflow checks out
-  # dev explicitly, matching the existing Scholar synchronization pattern.
+  # main explicitly, matching the existing Scholar synchronization pattern.
   schedule:
-    - cron: "23 2 * * *"
+    - cron: "46 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,10 +18,10 @@ jobs:
   update-visitors:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out dev
+      - name: Check out main
         uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: main
           persist-credentials: true
 
       - name: Set up Python
@@ -34,7 +34,7 @@ jobs:
           MAPMYVISITORS_STATS_URL: ${{ secrets.MAPMYVISITORS_STATS_URL }}
         run: python scripts/update_visitors.py
 
-      - name: Commit changed visitor statistics to dev
+      - name: Commit changed visitor statistics to main
         run: |
           if git diff --quiet -- data/visitors.yml; then
             echo "No visitor-statistics changes."
@@ -44,4 +44,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/visitors.yml
           git commit -m "chore: sync visitor statistics"
-          git push origin HEAD:dev
+          git push origin HEAD:main

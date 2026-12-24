@@ -10,7 +10,7 @@ on:
       - "requirements-research.txt"
       - ".github/workflows/validate-research.yml"
   push:
-    branches: [dev]
+    branches: [main]
     paths:
       - "data/research.yaml"
       - "data/research.json"
