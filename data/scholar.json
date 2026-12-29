@@ -1,8 +1,564 @@
 {
   "h_index": 16,
   "i10_index": 18,
-  "citations": 918,
+  "citations": 923,
   "profile_id": "VHZ3VFsAAAAJ",
   "profile_url": "https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en",
-  "last_updated": null
+  "last_updated": "2026-12-29T03:15:18+00:00",
+  "publications": [
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2016,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Online context-aware recommendation with time varying multi-armed bandit",
+      "authors": "Google Scholar profile",
+      "venue": "2016",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:qjMakFHDy7sC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:qjMakFHDy7sC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2018,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Online interactive collaborative filtering using multi-armed bandit with dependent arms",
+      "authors": "Google Scholar profile",
+      "venue": "2018",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:LkGwnXOMwfcC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:LkGwnXOMwfcC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2017,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "MTNA: a neural multi-task model for aspect category classification and aspect term extraction on restaurant reviews",
+      "authors": "Google Scholar profile",
+      "venue": "2017",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:ufrVoPGSRksC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:ufrVoPGSRksC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2020,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Localization of Operational Faults in Cloud Applications by Mining Causal Dependencies in Logs using Golden Signals",
+      "authors": "Google Scholar profile",
+      "venue": "2020",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:KlAtU1dfN6UC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:KlAtU1dfN6UC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2017,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Star: A system for ticket analysis and resolution",
+      "authors": "Google Scholar profile",
+      "venue": "2017",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:W7OEmFMy1HYC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:W7OEmFMy1HYC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2017,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Constructing the knowledge base for cognitive it service management",
+      "authors": "Google Scholar profile",
+      "venue": "2017",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:YsMSGLbcyi4C",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:YsMSGLbcyi4C",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2020,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Interpretable duplicate question detection models based on attention mechanism",
+      "authors": "Google Scholar profile",
+      "venue": "2020",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:kNdYIx-mwKoC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:kNdYIx-mwKoC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2021,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Evaluation of causal inference techniques for AIOps",
+      "authors": "Google Scholar profile",
+      "venue": "2021",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:Zph67rFs4hoC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:Zph67rFs4hoC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2018,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Online IT Ticket Automation Recommendation Using Hierarchical Multi-armed Bandit Algorithms",
+      "authors": "Google Scholar profile",
+      "venue": "2018",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:_FxGoFyzp5QC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:_FxGoFyzp5QC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2016,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Online Inference for Time-varying Temporal Dependency Discovery from Time Series",
+      "authors": "Google Scholar profile",
+      "venue": "2016",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:zYLM7Y9cAGgC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:zYLM7Y9cAGgC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2021,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Detecting Causal Structure on Cloud Application Microservices Using Granger Causality Models",
+      "authors": "Google Scholar profile",
+      "venue": "2021",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:mVmsd5A6BfQC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:mVmsd5A6BfQC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2018,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "AISTAR: an intelligent system for online it ticket automation recommendation",
+      "authors": "Google Scholar profile",
+      "venue": "2018",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:roLk4NBRz8UC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:roLk4NBRz8UC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2021,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Causal modeling based fault localization in cloud systems using golden signals",
+      "authors": "Google Scholar profile",
+      "venue": "2021",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:4DMP91E08xMC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:4DMP91E08xMC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2021,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Fixme: Enhance software reliability with hybrid approaches in cloud",
+      "authors": "Google Scholar profile",
+      "venue": "2021",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:YOwf2qJgpHMC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:YOwf2qJgpHMC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2016,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "DI-DAP: An Efficient Disaster Information Delivery and Analysis Platform in Disaster Management",
+      "authors": "Google Scholar profile",
+      "venue": "2016",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:d1gkVwhDpl0C",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:d1gkVwhDpl0C",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2023,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Fault injection based interventional causal learning for distributed applications",
+      "authors": "Google Scholar profile",
+      "venue": "2023",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:R3hNpaxXUhUC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:R3hNpaxXUhUC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2017,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "FIU-Miner (a fast, integrated, and user-friendly system for data mining) and its applications",
+      "authors": "Google Scholar profile",
+      "venue": "2017",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:9yKSN-GCB0IC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:9yKSN-GCB0IC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2019,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Leveraging ai in service automation modeling: From classical ai through deep learning to combination models",
+      "authors": "Google Scholar profile",
+      "venue": "2019",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:0EnyYjriUFMC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:0EnyYjriUFMC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2024,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "GRACE: Generating Cause and Effect of Disaster Sub-Events from Social Media Text",
+      "authors": "Google Scholar profile",
+      "venue": "2024",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:4JMBOYKVnBMC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:4JMBOYKVnBMC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2019,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Learning Logical Representations from Natural Languages with Weak Supervision and Back Translation",
+      "authors": "Google Scholar profile",
+      "venue": "2019",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:ULOm3_A8WrAC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:ULOm3_A8WrAC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2018,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Intelligent Data Mining Techniques for Automatic Service Management",
+      "authors": "Google Scholar profile",
+      "venue": "2018",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:hqOjcs7Dif8C",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:hqOjcs7Dif8C",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2021,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "The use of Bandit algorithms in intelligent interactive recommender systems",
+      "authors": "Google Scholar profile",
+      "venue": "2021",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:qxL8FJ1GzNcC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:qxL8FJ1GzNcC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2023,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "Clustering of bandit with frequency-dependent information sharing",
+      "authors": "Google Scholar profile",
+      "venue": "2023",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:-f6ydRqryjwC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:-f6ydRqryjwC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    },
+    {
+      "type": "journal",
+      "selected": false,
+      "year": 2018,
+      "badge": "Google Scholar",
+      "style": "green",
+      "title": "ExTCKNN: Expanding Tree-Based Continuous K Nearest Neighbor Query in Road Networks With Traffic Rules",
+      "authors": "Google Scholar profile",
+      "venue": "2018",
+      "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:Se3iqnhoufwC",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VHZ3VFsAAAAJ&citation_for_view=VHZ3VFsAAAAJ:Se3iqnhoufwC",
+          "kind": "ext"
+        }
+      ],
+      "source": "Google Scholar"
+    }
+  ],
+  "patents": [
+    {
+      "year": 2022,
+      "id": "",
+      "url": "",
+      "title": "Computing system event error corrective action recommendation",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2022,
+      "id": "",
+      "url": "",
+      "title": "Application topology discovery",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2022,
+      "id": "",
+      "url": "",
+      "title": "Cross-Environment Event Correlation Using Domain-Space Exploration and Machine Learning Techniques",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2023,
+      "id": "",
+      "url": "",
+      "title": "Learning Causal Relationships",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2023,
+      "id": "",
+      "url": "",
+      "title": "Automatic mapping of records without configuration information",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2023,
+      "id": "",
+      "url": "",
+      "title": "Transformation of data from legacy architecture to updated architecture",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2023,
+      "id": "",
+      "url": "",
+      "title": "Synthetic system fault generation",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2025,
+      "id": "",
+      "url": "",
+      "title": "Fault localization in a distributed computing system",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2022,
+      "id": "",
+      "url": "",
+      "title": "Linking operational events with system changes",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2022,
+      "id": "",
+      "url": "",
+      "title": "Just in time assembly of transactions",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2022,
+      "id": "",
+      "url": "",
+      "title": "Shiftleft topology construction and information augmentation using machine learning",
+      "hvp": false,
+      "source": "Google Scholar"
+    },
+    {
+      "year": 2022,
+      "id": "",
+      "url": "",
+      "title": "Assessing technical risk in information technology service management using visual pattern recognition",
+      "hvp": false,
+      "source": "Google Scholar"
+    }
+  ]
 }
