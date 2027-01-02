@@ -21,7 +21,7 @@ publications:
     year: 2026
     badge: "Neurocomputing"
     style: "green"
-    title: "Dynamic Interest Drift Detection: Leveraging Bandit Algorithm with UCB-base Exploration"
+    title: "Dynamic Interest Drift Detection: Leveraging Bandit Algorithm with UCB-based Exploration"
     authors: "Huiying Wang, Shen Yang, Qifeng Zhou, Qing Wang"
     venue: "Neurocomputing, 2026."
     venueUrl: "https://www.sciencedirect.com/journal/neurocomputing"
@@ -329,7 +329,7 @@ publications:
     year: 2018
     badge: "IEEE BigData"
     style: "blue"
-    title: "AISTAR: An Intelligent Integrated System for Online IT Ticket Automation Recommendation"
+    title: "AISTAR: An Intelligent System for Online IT Ticket Automation Recommendation"
     authors: "Qing Wang, Chunqiu Zeng, S. S. Iyengar, Tao Li, Larisa Shwartz, Genady Ya. Grabarnik"
     venue: "6th IEEE International Conference on Big Data (IEEE BigData 2018), Seattle, WA, USA."
     links:
@@ -350,7 +350,7 @@ publications:
     year: 2018
     badge: "SIAM SDM"
     style: "blue"
-    title: "Online IT Automation Recommendation Using Hierarchical Multi-armed Bandit Algorithms"
+    title: "Online IT Ticket Automation Recommendation Using Hierarchical Multi-armed Bandit Algorithms"
     authors: "Qing Wang, Tao Li, S. S. Iyengar, Larisa Shwartz, Genady Ya. Grabarnik"
     venue: "SIAM International Conference on Data Mining (SDM), 2018."
     links:
