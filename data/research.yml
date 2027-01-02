@@ -66,7 +66,7 @@ publications:
     badge: "IEEE TKDE"
     style: "green"
     title: "Online Interactive Collaborative Filtering Using Multi-armed Bandit with Dependent Arms"
-    authors: "Qing Wang, Chunqiu Zeng, Wubai Zhou, Tao Li, S. S. Iyengar, Larisa Shwartz, Genady Y. Grabarnik"
+    authors: "Qing Wang, Chunqiu Zeng, Wubai Zhou, Tao Li, S. S. Iyengar, Larisa Shwartz, Genady Ya. Grabarnik"
     venue: "IEEE Transactions on Knowledge and Data Engineering (TKDE), 2018."
     links:
       -
@@ -176,7 +176,7 @@ publications:
     badge: "AAAI"
     style: "blue"
     title: "Fault Injection based Interventional Causal Learning for Distributed Applications"
-    authors: "Qing Wang, Jesus Rios Aliaga, Karthikeyan Shanmugam, et al."
+    authors: "Qing Wang, Jesus Rios, Saurabh Jha, Karthikeyan Shanmugam, Frank Bagehorn, Xi Yang, Robert Filepp, Naoki Abe, Larisa Shwartz"
     venue: "37th AAAI Conference on Artificial Intelligence (AAAI-23), Washington, DC, 2023."
     venueUrl: "https://aaai-23.aaai.org/"
     links:
@@ -216,7 +216,7 @@ publications:
     badge: "IEEE CLOUD"
     style: "blue"
     title: "Detecting Causal Structure on Cloud Application Microservices Using Granger Causality Models"
-    authors: "Qing Wang, et al."
+    authors: "Qing Wang, Larisa Shwartz, Genady Ya. Grabarnik, Vijay Arya, Karthikeyan Shanmugam"
     venue: "14th IEEE International Conference on Cloud Computing (IEEE CLOUD 2021)."
     links:
       -
@@ -241,7 +241,7 @@ publications:
     badge: "IEEE CLOUD"
     style: "blue"
     title: "Causal Modeling based Fault Localization in Cloud Systems using Golden Signals"
-    authors: "Pooja Aggarwal, Seema Nagar, Ajay Gupta, Larisa Shwartz, Prateeti Mohapatra, Amit Paradkar, Qing Wang, Atri Mandal"
+    authors: "Pooja Aggarwal, Seema Nagar, Ajay Gupta, Larisa Shwartz, Prateeti Mohapatra, Qing Wang, Amit Paradkar, Atri Mandal"
     venue: "14th IEEE International Conference on Cloud Computing (IEEE CLOUD 2021)."
     id: "paper-causal-modeling-based-fault-localization-in-cloud-systems-using-"
     topics:
@@ -351,7 +351,7 @@ publications:
     badge: "SIAM SDM"
     style: "blue"
     title: "Online IT Automation Recommendation Using Hierarchical Multi-armed Bandit Algorithms"
-    authors: "Qing Wang, S. S. Iyengar, Tao Li, Larisa Shwartz, Genady Ya. Grabarnik"
+    authors: "Qing Wang, Tao Li, S. S. Iyengar, Larisa Shwartz, Genady Ya. Grabarnik"
     venue: "SIAM International Conference on Data Mining (SDM), 2018."
     links:
       -
