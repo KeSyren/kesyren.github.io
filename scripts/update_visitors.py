@@ -173,8 +173,9 @@ def main() -> None:
     countries, locations = extract_geo_tables(parser.tables)
 
     # Refuse to publish a misleading empty snapshot if the provider changes its page.
-    if summary["total_visits"] is None and summary["total_pageviews"] is None:
-        raise RuntimeError("Could not find visitor totals; MapMyVisitors page layout may have changed.")
+    # The homepage shows total pageviews, so that value is required.
+    if summary["total_pageviews"] is None:
+        raise RuntimeError("Could not find total pageviews; MapMyVisitors page layout may have changed.")
 
     payload = {
         "source": "MapMyVisitors",
