@@ -229,7 +229,7 @@ publications:
         kind: "slides"
       -
         label: "Code"
-        url: "https://github.com/KeSyren/paper-GC"
+        url: "https://github.com/KeSyren/microservice-granger-causality"
         kind: "code"
     id: "paper-detecting-causal-structure-on-cloud-application-microservices-us"
     topics:
