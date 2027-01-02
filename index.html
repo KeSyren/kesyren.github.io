@@ -521,7 +521,7 @@
 
         <div class="inline-flex rounded-full border border-gsurface-border bg-gsurface-alt p-0.5 dark:border-gdark-border dark:bg-gdark-card no-print">
           <button id="news-recent-btn" class="rounded-full bg-gred-dark px-3.5 py-1 text-xs font-medium text-white transition">Recent (6)</button>
-          <button id="news-all-btn" class="rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition">All (13)</button>
+          <button id="news-all-btn" class="rounded-full px-3.5 py-1 text-xs font-medium text-gink-muted hover:text-gink dark:text-[#BDC1C6] dark:hover:text-white transition">All (14)</button>
         </div>
       </div>
       <div id="news-list" class="g-card mt-5 divide-y divide-gsurface-border/70 rounded-2xl border border-gsurface-border bg-white dark:divide-gdark-border dark:border-gdark-border dark:bg-gdark-card"></div>
@@ -1038,6 +1038,16 @@
 
     const NEWS = [
       {
+        date: '2027.01',
+        tag: 'Code',
+        html: `Released ${lnk('microgc', 'https://github.com/KeSyren/microservice-granger-causality')}, an open-source Python package with demos for finding dependencies between microservices from log data, based on our IEEE CLOUD 2021 paper.`,
+        links: [
+          { label: 'Code', url: 'https://github.com/KeSyren/microservice-granger-causality', kind: 'code' },
+          { label: 'Demo', url: 'https://github.com/KeSyren/microservice-granger-causality/blob/main/notebooks/1_microservice_logs.ipynb', kind: 'ext' },
+          { label: 'PDF', url: SITE + 'download/paper/2021IEEECLOUD.pdf', kind: 'pdf' },
+        ],
+      },
+      {
         date: '2026.07',
         tag: 'Paper',
         html: `Paper ${lnk('"Dynamic Interest Drift Detection: Leveraging Bandit Algorithm with UCB-base Exploration"', 'https://www.sciencedirect.com/science/article/pii/S0925231226021661')} accepted by ${lnk('Neurocomputing', 'https://www.sciencedirect.com/journal/neurocomputing')} 2026.`,
@@ -1155,6 +1165,7 @@
     const TAG_CLASSES = {
       Paper: 'bg-ggreen-soft text-ggreen-dark dark:bg-ggreen/20 dark:text-ggreen-onDark',
       Talk: 'bg-gblue-soft text-gblue-dark dark:bg-gblue/20 dark:text-gblue-onDark',
+      Code: 'bg-gink text-white dark:bg-[#E8EAED] dark:text-gink',
       Honor: 'bg-ggreen text-white',
       Patent: 'bg-gred-soft text-gred-dark dark:bg-gred/20 dark:text-gred-onDark',
       Role: 'bg-gblue text-white',
