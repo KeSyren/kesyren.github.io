@@ -290,7 +290,7 @@
           <div class="p-5 sm:p-7">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
               <!-- Portrait -->
-              <div class="relative shrink-0">
+              <div class="relative h-24 w-24 shrink-0">
                 <div class="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gblue-soft shadow-md ring-2 ring-gblue/40 dark:border-gdark-card dark:bg-gdark dark:ring-gblue-onDark/40 festival-avatar-frame">
                   <img
                     src="https://kesyren.github.io/img/qing.jpg"
@@ -344,7 +344,7 @@
                   <a href="https://kesyren.github.io/download/Wang,%20Qing_CV_cn2026.pdf" target="_blank" rel="noopener noreferrer"
                      class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark dark:text-[#E8EAED] dark:hover:bg-gdark-hover transition">
                     <svg class="h-3.5 w-3.5 text-gred" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    CV (PDF)
+                    中文简历 (PDF)
                   </a>
                   <a href="https://orcid.org/0000-0001-5421-5515" target="_blank" rel="noopener noreferrer"
                      class="inline-flex items-center gap-1.5 rounded-full border border-gsurface-border bg-white px-4 py-2 text-xs font-medium text-gink hover:bg-gsurface-hover dark:border-gdark-border dark:bg-gdark dark:text-[#E8EAED] dark:hover:bg-gdark-hover transition">
@@ -961,7 +961,7 @@
             <span class="h-2 w-2 rounded-full bg-gred"></span>
             <span class="h-2 w-2 rounded-full bg-ggreen"></span>
           </span>
-          © 2026 Dr. Qing Wang (王卿) · kesyren.github.io
+          © 2027 Dr. Qing Wang (王卿) · kesyren.github.io
         </span>
         <a href="#top" class="accent-text font-medium hover:underline no-print">Back to top ↑</a>
       </div>
@@ -1046,7 +1046,7 @@
       {
         date: '2026.06',
         tag: 'Talk',
-        html: `Giving a talk at the 30th CASIS Workshop hosted by ${lnk('Lawrence Livermore National Laboratory', 'https://www.llnl.gov/')} (LLNL).`,
+        html: `Gave a talk at the 30th CASIS Workshop hosted by ${lnk('Lawrence Livermore National Laboratory', 'https://www.llnl.gov/')} (LLNL).`,
         links: [{ label: 'Talk', url: SITE + 'download/talk/CASIS%202026%20Agenda.pdf', kind: 'slides' }],
       },
       {
@@ -1066,7 +1066,7 @@
         html: `Started new role as ${lnk('Honorary Research Associate', 'https://saasweb.hku.hk/staff/qwang/')}, School of Computing and Data Science, ${lnk('The University of Hong Kong', 'https://www.hku.hk/')}.`,
       },
       {
-        date: '2024.03',
+        date: '2024.05',
         tag: 'Talk',
         html: `Presented "GRACE: Generating Cause and Effect of Disaster Sub-Events from Social Media Text" at ${lnk('WWW 2024', 'https://www2024.thewebconf.org/')}.`,
         links: [
@@ -1584,7 +1584,7 @@
           const hvps = PATENTS.filter(p => p.hvp);
           const list = hvps.map(p => `• [${p.year}] ${p.title} (${p.id})`).join('\n');
           return {
-            text: `Dr. Qing Wang holds 14 patents, including 3 High-Value Patents and a 2026 graph-based circuit generation patent with MIT–IBM Watson AI Lab:\n${list}`,
+            text: `Dr. Qing Wang's portfolio has 14 patents and patent applications, including 3 High-Value Patents and a 2026 graph-based circuit generation filing with MIT–IBM Watson AI Lab:\n${list}`,
             links: [
               ...hvps.map(p => ({ label: `${p.id} ↗`, url: p.url })),
               { label: 'View All 14 Patents ↓', url: '#patents' },
@@ -1618,7 +1618,7 @@
             links: [
               { label: 'HKU Profile ↗', url: 'https://saasweb.hku.hk/staff/qwang' },
               { label: 'Google Scholar ↗', url: 'https://scholar.google.com/citations?user=VHZ3VFsAAAAJ&hl=en' },
-              { label: 'CV (PDF) ↗', url: SITE + 'download/Wang,%20Qing_CV_cn2026.pdf' },
+              { label: '中文简历 (PDF) ↗', url: SITE + 'download/Wang,%20Qing_CV_cn2026.pdf' },
               { label: 'ORCID ↗', url: 'https://orcid.org/0000-0001-5421-5515' },
             ],
           };

@@ -51,8 +51,8 @@ Advancing decision-making under uncertainty for interactive environments.
 
 ## 🔗 Contact & Links
 - **HKU Profile:** [Faculty Page](https://saasweb.hku.hk/staff/qwang/index.php)
-- **Google Scholar:** [Dr. Qing Wang](https://scholar.google.com/citations?user=Pia_Z2MAAAAJ)
+- **Google Scholar:** [Dr. Qing Wang](https://scholar.google.com/citations?user=VHZ3VFsAAAAJ)
 - **Email:** [qwang1@hku.hk](mailto:qwang1@hku.hk)
 - **Office:** Room 221, Run Run Shaw Building, The University of Hong Kong
 
-[📫qwang1@hku.hk](qwang1@hku.hk) *Feel free to reach out for collaboration or discussion on AI systems and applied machine learning.*
+[📫qwang1@hku.hk](mailto:qwang1@hku.hk) *Feel free to reach out for collaboration or discussion on AI systems and applied machine learning.*
