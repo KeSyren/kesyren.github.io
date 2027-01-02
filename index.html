@@ -325,6 +325,7 @@
                   <strong class="font-medium text-gink dark:text-white">reinforcement learning</strong>,
                   <strong class="font-medium text-gink dark:text-white">causal inference</strong>, and
                   <strong class="font-medium text-gink dark:text-white">generative AI models</strong>.
+                  Her work has been applied in the IBM Watson AIOps product.
                   Ph.D. in CS (<a href="https://www.cis.fiu.edu/" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">FIU</a>, 2018); formerly <a href="https://research.ibm.com/publications?author=2643" target="_blank" rel="noopener noreferrer" class="font-medium text-gblue-dark hover:underline dark:text-gblue-onDark">IBM Research</a> &amp; Silicon Valley Lab.
                 </p>
 
@@ -927,79 +928,25 @@
           <div>
             <p class="font-mono text-[11px] font-medium uppercase tracking-widest text-gred-dark dark:text-gred-onDark">07 · Geo Telemetry</p>
             <h2 class="font-display text-2xl font-bold text-gink dark:text-white">Global Visitor Map</h2>
-            <p class="text-xs text-gink-subtle">Live MapMyVisitors widget · <span id="visitor-summary-visits">--</span> visits · <span id="visitor-summary-regions">--</span> regions (snapshot <span id="visitor-updated">--</span>)</p>
+            <p class="text-xs text-gink-subtle">Live MapMyVisitors widget · updated <span id="visitor-updated">--</span></p>
           </div>
         </div>
         <div class="flex gap-2.5">
           <div class="rounded-2xl bg-gblue-soft px-4 py-1.5 text-center dark:bg-gblue/20">
-            <span id="visitor-visits" class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">--</span>
-            <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Visits</span>
-          </div>
-          <div class="rounded-2xl bg-ggreen-soft px-4 py-1.5 text-center dark:bg-ggreen/20">
-            <span id="visitor-regions" class="block font-display text-base font-bold text-ggreen-dark dark:text-ggreen-onDark">--</span>
-            <span class="block text-[10px] font-medium text-ggreen-dark/80 dark:text-[#BDC1C6]">Regions</span>
+            <span id="visitor-pageviews" class="block font-display text-base font-bold text-gblue-dark dark:text-gblue-onDark">--</span>
+            <span class="block text-[10px] font-medium text-gblue-dark/80 dark:text-[#BDC1C6]">Total Pageviews</span>
           </div>
         </div>
       </div>
 
-      <div class="mt-5 grid gap-4 lg:grid-cols-12">
+      <div class="mt-5">
         <!-- LIVE MAPMYVISITORS MAP -->
-        <div class="g-card flex flex-col items-center justify-center rounded-2xl border border-gsurface-border bg-white p-5 lg:col-span-7 dark:border-gdark-border dark:bg-gdark-card">
-          <div id="mapmyvisitors-slot" class="flex min-h-[240px] w-full items-center justify-center overflow-hidden rounded-xl border border-gsurface-border/70 bg-gsurface-alt p-3 dark:border-gdark-border dark:bg-gdark">
+        <div class="g-card flex flex-col items-center justify-center rounded-2xl border border-gsurface-border bg-white p-5 dark:border-gdark-border dark:bg-gdark-card">
+          <div id="mapmyvisitors-slot" class="flex min-h-[240px] w-full max-w-3xl items-center justify-center overflow-hidden rounded-xl border border-gsurface-border/70 bg-gsurface-alt p-3 dark:border-gdark-border dark:bg-gdark">
             <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=4DjJbaK62AFbc_Jopal-8zG-dmpAjGRnNgcDK4QIYRY&cl=ffffff&w=a"></script>
           </div>
           <p class="mt-2.5 font-mono text-[10px] text-gink-subtle">
             Live geographic visitor tracking powered by MapMyVisitors
-          </p>
-        </div>
-
-        <!-- Top Regions Breakdown -->
-        <div class="g-card rounded-2xl border border-gsurface-border bg-white p-5 lg:col-span-5 dark:border-gdark-border dark:bg-gdark-card">
-          <div class="flex items-center justify-between gap-2">
-            <p class="flex items-center gap-1.5 text-xs font-semibold text-gblue-dark dark:text-gblue-onDark">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>
-              Top Visitor Regions
-            </p>
-            <span class="rounded-full bg-gsurface-alt px-2 py-0.5 font-mono text-[9px] text-gink-subtle dark:bg-gdark">Dec 2026</span>
-          </div>
-
-          <div class="mt-4 space-y-2.5 text-xs">
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">United States</span><span class="font-mono text-[11px] text-gink-subtle">443 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gblue" style="width:100%"></div></div>
-            </div>
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Australia</span><span class="font-mono text-[11px] text-gink-subtle">71 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gblue" style="width:16%"></div></div>
-            </div>
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Portugal</span><span class="font-mono text-[11px] text-gink-subtle">68 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gblue" style="width:15%"></div></div>
-            </div>
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Hong Kong</span><span class="font-mono text-[11px] text-gink-subtle">21 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-ggreen" style="width:5%"></div></div>
-            </div>
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">United Kingdom</span><span class="font-mono text-[11px] text-gink-subtle">14 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-ggreen" style="width:3.5%"></div></div>
-            </div>
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Singapore</span><span class="font-mono text-[11px] text-gink-subtle">12 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-ggreen" style="width:3%"></div></div>
-            </div>
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">Germany</span><span class="font-mono text-[11px] text-gink-subtle">11 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gred" style="width:2.8%"></div></div>
-            </div>
-            <div>
-              <div class="mb-1 flex justify-between"><span class="font-medium text-gink dark:text-white">China</span><span class="font-mono text-[11px] text-gink-subtle">10 visits</span></div>
-              <div class="h-2 w-full rounded-full bg-gsurface-hover dark:bg-gdark"><div class="h-2 rounded-full bg-gred" style="width:2.5%"></div></div>
-            </div>
-          </div>
-
-          <p class="mt-4 border-t border-gsurface-border pt-3 text-[11px] leading-relaxed text-gink-subtle dark:border-gdark-border">
-            + 48 more regions incl. Philippines (6), Brazil (5), South Korea (5), India (4), Colombia (4), Canada (3), France (3), Taiwan (3), Russia (3), Venezuela (3) &amp; more.
           </p>
         </div>
       </div>
@@ -1805,27 +1752,17 @@
   <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
   <script>
     (async function loadVisitorStats() {
-      const visits = document.getElementById('visitor-visits');
-      const regions = document.getElementById('visitor-regions');
-      const summaryVisits = document.getElementById('visitor-summary-visits');
-      const summaryRegions = document.getElementById('visitor-summary-regions');
+      const pageviews = document.getElementById('visitor-pageviews');
       const updated = document.getElementById('visitor-updated');
-      if (!visits || !regions || !summaryVisits || !summaryRegions || !updated) return;
+      if (!pageviews || !updated) return;
 
       try {
         const response = await fetch('./data/visitors.yml', { cache: 'no-store' });
         if (!response.ok) throw new Error('Visitor statistics are not available');
         const stats = jsyaml.load(await response.text());
 
-        if (Number.isFinite(Number(stats.visits))) {
-          const value = Number(stats.visits).toLocaleString('en-US');
-          visits.textContent = value;
-          summaryVisits.textContent = value;
-        }
-        if (Number.isFinite(Number(stats.regions))) {
-          const value = Number(stats.regions).toLocaleString('en-US');
-          regions.textContent = value;
-          summaryRegions.textContent = value;
+        if (Number.isFinite(Number(stats.pageviews))) {
+          pageviews.textContent = Number(stats.pageviews).toLocaleString('en-US');
         }
 
         const date = new Date(stats.last_updated);
