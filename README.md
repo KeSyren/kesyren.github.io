@@ -42,9 +42,9 @@ Advancing decision-making under uncertainty for interactive environments.
 | :--- | :--- | :--- |
 | 2026 | *Dynamic Interest Drift Detection: Leveraging Bandit Algorithm with UCB-based Exploration* | **Neurocomputing** |
 | 2023 | *Fault Injection based Interventional Causal Learning* | **AAAI** |
-| 2021 | *Detecting Causal Structure on Microservices with Golden Signals* | **IEEE CLOUD** |
+| 2021 | *Detecting Causal Structure on Cloud Application Microservices Using Granger Causality Models* | **IEEE CLOUD** |
 | 2018 | *Online Interactive Collaborative Filtering Using Multi-armed Bandit* | **IEEE TKDE** |
-| 2017 | *Log-based Direct Causal Analysis for Service Performance* | **IEEE SCC (Best Paper)** |
+| 2017 | *Constructing the Knowledge Base for Cognitive IT Service Management* | **IEEE SCC (Best Student Paper)** |
 | 2016 | *Online context-aware recommendation with time varying multi-armed bandit* | **ACM SIGKDD** |
 
 ---
